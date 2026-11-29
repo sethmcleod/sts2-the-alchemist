@@ -137,7 +137,7 @@
   "ALCHEMIST-MUSCLE_MEMORY.title": "Muscle Memory",
   "ALCHEMIST-NEEDLE_POINT.description": "Deal {Damage:diff()} damage.\nApply {WeakPower:diff()} [gold]Weak[/gold].\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
   "ALCHEMIST-NEEDLE_POINT.title": "Needle Point",
-  "ALCHEMIST-NIGHTCAP.description": "Gain {antitoxin:diff()} [gold]Antitoxin[/gold].\nDeal damage equal to {IfUpgraded:show:triple|double} your [gold]Antitoxin[/gold].{FormulaDamage}",
+  "ALCHEMIST-NIGHTCAP.description": "Gain {antitoxin:diff()} [gold]Antitoxin[/gold].\nDeal damage equal to double your [gold]Antitoxin[/gold] to ALL enemies.{FormulaDamage}",
   "ALCHEMIST-NIGHTCAP.title": "Nightcap",
   "ALCHEMIST-NUMB.description": "Discard all non-[gold]Ferment[/gold] cards in your [gold]Hand[/gold].\nGain {Block:diff()} [gold]Block[/gold] for each card discarded.{InCombat:\n(Gain {TotalBlock:diff()} [gold]Block[/gold])|}",
   "ALCHEMIST-NUMB.title": "Numb",

@@ -137,7 +137,7 @@
   "ALCHEMIST-MUSCLE_MEMORY.title": "Pamięć mięśniowa",
   "ALCHEMIST-NEEDLE_POINT.description": "Zadaj {Damage:diff()} pkt. obrażeń.\nNałóż {WeakPower:diff()} pkt. [gold]Słabości[/gold].\nNałóż {VulnerablePower:diff()} pkt. [gold]Wrażliwości[/gold].",
   "ALCHEMIST-NEEDLE_POINT.title": "Ukłucie",
-  "ALCHEMIST-NIGHTCAP.description": "Zyskaj {antitoxin:diff()} pkt. [gold]Antytoksyny[/gold].\nZadaj obrażenia równe {IfUpgraded:show:trzykrotności|dwukrotności} twojej [gold]Antytoksyny[/gold].{FormulaDamage}",
+  "ALCHEMIST-NIGHTCAP.description": "Zyskaj {antitoxin:diff()} pkt. [gold]Antytoksyny[/gold].\nZadaj WSZYSTKIM przeciwnikom obrażenia równe dwukrotności twojej [gold]Antytoksyny[/gold].{FormulaDamage}",
   "ALCHEMIST-NIGHTCAP.title": "Strzemienny",
   "ALCHEMIST-NUMB.description": "Odrzuć wszystkie karty w [gold]ręce[/gold], które nie mają [gold]Fermentacji[/gold].\nZyskaj {Block:diff()} pkt. [gold]Bloku[/gold] za każdą odrzuconą kartę.{InCombat:\n(Zyskaj {TotalBlock:diff()} pkt. [gold]Bloku[/gold])|}",
   "ALCHEMIST-NUMB.title": "Odrętwienie",

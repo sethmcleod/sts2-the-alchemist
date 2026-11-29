@@ -137,7 +137,7 @@
   "ALCHEMIST-MUSCLE_MEMORY.title": "근육 기억",
   "ALCHEMIST-NEEDLE_POINT.description": "피해를 {Damage:diff()} 줍니다.\n[gold]약화[/gold]를 {WeakPower:diff()} 부여합니다.\n[gold]취약[/gold]을 {VulnerablePower:diff()} 부여합니다.",
   "ALCHEMIST-NEEDLE_POINT.title": "바늘 끝",
-  "ALCHEMIST-NIGHTCAP.description": "[gold]항독소[/gold]를 {antitoxin:diff()} 얻습니다.\n[gold]항독소[/gold]의 {IfUpgraded:show:3|2}배만큼 피해를 줍니다.{FormulaDamage}",
+  "ALCHEMIST-NIGHTCAP.description": "[gold]항독소[/gold]를 {antitoxin:diff()} 얻습니다.\n모든 적에게 [gold]항독소[/gold]의 2배만큼 피해를 줍니다.{FormulaDamage}",
   "ALCHEMIST-NIGHTCAP.title": "밤술",
   "ALCHEMIST-NUMB.description": "[gold]손[/gold]에 있는 [gold]발효[/gold] 카드가 아닌 모든 카드를 버립니다.\n버린 카드 1장당 [gold]방어도[/gold]를 {Block:diff()} 얻습니다.{InCombat:\n([gold]방어도[/gold]를 {TotalBlock:diff()} 얻습니다)|}",
   "ALCHEMIST-NUMB.title": "저림",

@@ -137,7 +137,7 @@
   "ALCHEMIST-MUSCLE_MEMORY.title": "Memória Muscular",
   "ALCHEMIST-NEEDLE_POINT.description": "Cause {Damage:diff()} de dano.\nAplique {WeakPower:diff()} de [gold]Fraqueza[/gold].\nAplique {VulnerablePower:diff()} de [gold]Vulnerável[/gold].",
   "ALCHEMIST-NEEDLE_POINT.title": "Ponta de Agulha",
-  "ALCHEMIST-NIGHTCAP.description": "Receba {antitoxin:diff()} de [gold]Antitoxina[/gold].\nCause dano equivalente a {IfUpgraded:show:3|2} vezes a sua [gold]Antitoxina[/gold].{FormulaDamage}",
+  "ALCHEMIST-NIGHTCAP.description": "Receba {antitoxin:diff()} de [gold]Antitoxina[/gold].\nCause a TODOS os inimigos dano equivalente ao dobro da sua [gold]Antitoxina[/gold].{FormulaDamage}",
   "ALCHEMIST-NIGHTCAP.title": "Saideira",
   "ALCHEMIST-NUMB.description": "Descarte todas as cartas que não sejam de [gold]Fermentar[/gold] da sua [gold]Mão[/gold].\nReceba {Block:diff()} de [gold]Proteção[/gold] por cada carta descartada.{InCombat:\n(Receba {TotalBlock:diff()} de [gold]Proteção[/gold])|}",
   "ALCHEMIST-NUMB.title": "Entorpecer",

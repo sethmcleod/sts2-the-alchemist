@@ -137,7 +137,7 @@
   "ALCHEMIST-MUSCLE_MEMORY.title": "Memori Otot",
   "ALCHEMIST-NEEDLE_POINT.description": "Lakukan {Damage:diff()} kerusakan.\nTerapkan {WeakPower:diff()} [gold]Lemah[/gold].\nTerapkan {VulnerablePower:diff()} [gold]Rentan[/gold].",
   "ALCHEMIST-NEEDLE_POINT.title": "Ujung Jarum",
-  "ALCHEMIST-NIGHTCAP.description": "Dapatkan {antitoxin:diff()} [gold]Antitoksin[/gold].\nLakukan kerusakan sebanyak {IfUpgraded:show:tiga|dua} kali lipat [gold]Antitoksin[/gold] milikmu.{FormulaDamage}",
+  "ALCHEMIST-NIGHTCAP.description": "Dapatkan {antitoxin:diff()} [gold]Antitoksin[/gold].\nLakukan kerusakan sebanyak dua kali lipat [gold]Antitoksin[/gold] milikmu ke SEMUA musuh.{FormulaDamage}",
   "ALCHEMIST-NIGHTCAP.title": "Minuman Penutup",
   "ALCHEMIST-NUMB.description": "Singkirkan semua kartu bukan [gold]Fermentasi[/gold] di [gold]Tanganmu[/gold].\nDapatkan {Block:diff()} [gold]Blok[/gold] untuk setiap kartu yang disingkirkan.{InCombat:\n(Dapatkan {TotalBlock:diff()} [gold]Blok[/gold])|}",
   "ALCHEMIST-NUMB.title": "Kebas",

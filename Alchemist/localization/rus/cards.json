@@ -137,7 +137,7 @@
   "ALCHEMIST-MUSCLE_MEMORY.title": "Мышечная память",
   "ALCHEMIST-NEEDLE_POINT.description": "Наносит {Damage:diff()} урона.\nНакладывает {WeakPower:diff()} [gold]слабости[/gold].\nНакладывает {VulnerablePower:diff()} [gold]уязвимости[/gold].",
   "ALCHEMIST-NEEDLE_POINT.title": "Острие иглы",
-  "ALCHEMIST-NIGHTCAP.description": "Дает {antitoxin:diff()} [gold]антитоксина[/gold].\nНаносит урон, в {IfUpgraded:show:3|2} раза превышающий ваш [gold]антитоксин[/gold].{FormulaDamage}",
+  "ALCHEMIST-NIGHTCAP.description": "Дает {antitoxin:diff()} [gold]антитоксина[/gold].\nНаносит ВСЕМ врагам урон, в 2 раза превышающий ваш [gold]антитоксин[/gold].{FormulaDamage}",
   "ALCHEMIST-NIGHTCAP.title": "На сон грядущий",
   "ALCHEMIST-NUMB.description": "Вы сбрасываете все карты в [gold]руке[/gold], кроме карт с [gold]брожением[/gold].\nДает по {Block:diff()} [gold]защиты[/gold] за каждую сброшенную карту.{InCombat:\n(Дает {TotalBlock:diff()} [gold]защиты[/gold])|}",
   "ALCHEMIST-NUMB.title": "Онемение",

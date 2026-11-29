@@ -137,7 +137,7 @@
   "ALCHEMIST-MUSCLE_MEMORY.title": "Kas Hafızası",
   "ALCHEMIST-NEEDLE_POINT.description": "{Damage:diff()} hasar ver.\n{WeakPower:diff()} [gold]Zayıf[/gold] uygula.\n{VulnerablePower:diff()} [gold]Savunmasız[/gold] uygula.",
   "ALCHEMIST-NEEDLE_POINT.title": "İğne Ucu",
-  "ALCHEMIST-NIGHTCAP.description": "{antitoxin:diff()} [gold]Antitoksin[/gold] elde et.\n[gold]Antitoksin[/gold]'inin {IfUpgraded:show:3|2} katı kadar hasar ver.{FormulaDamage}",
+  "ALCHEMIST-NIGHTCAP.description": "{antitoxin:diff()} [gold]Antitoksin[/gold] elde et.\nTÜM düşmanlara [gold]Antitoksin[/gold]'inin 2 katı kadar hasar ver.{FormulaDamage}",
   "ALCHEMIST-NIGHTCAP.title": "Son Kadeh",
   "ALCHEMIST-NUMB.description": "[gold]El[/gold]'indeki tüm [gold]Mayalan[/gold] olmayan kartları at.\nAtılan her kart için {Block:diff()} [gold]Blok[/gold] elde et.{InCombat:\n({TotalBlock:diff()} [gold]Blok[/gold] elde et)|}",
   "ALCHEMIST-NUMB.title": "Uyuştur",

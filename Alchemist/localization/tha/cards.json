@@ -137,7 +137,7 @@
   "ALCHEMIST-MUSCLE_MEMORY.title": "ความจำกล้ามเนื้อ",
   "ALCHEMIST-NEEDLE_POINT.description": "สร้างความเสียหาย {Damage:diff()}\nสร้าง {WeakPower:diff()} [gold]ความอ่อนแอ[/gold]\nสร้าง {VulnerablePower:diff()} [gold]จุดอ่อน[/gold]",
   "ALCHEMIST-NEEDLE_POINT.title": "ปลายเข็ม",
-  "ALCHEMIST-NIGHTCAP.description": "ได้รับ {antitoxin:diff()} [gold]สารต้านพิษ[/gold]\nสร้างความเสียหายเท่ากับ {IfUpgraded:show:3|2} เท่าของ[gold]สารต้านพิษ[/gold]ที่คุณมี{FormulaDamage}",
+  "ALCHEMIST-NIGHTCAP.description": "ได้รับ {antitoxin:diff()} [gold]สารต้านพิษ[/gold]\nสร้างความเสียหายเท่ากับ 2 เท่าของ[gold]สารต้านพิษ[/gold]ที่คุณมีใส่ศัตรูทั้งหมด{FormulaDamage}",
   "ALCHEMIST-NIGHTCAP.title": "ดื่มก่อนนอน",
   "ALCHEMIST-NUMB.description": "ทิ้งการ์ดที่ไม่ใช่การ์ด[gold]บ่ม[/gold]ทั้งหมดใน[gold]มือ[/gold]\nได้รับ {Block:diff()} [gold]บล็อก[/gold]ต่อการ์ดแต่ละใบที่ทิ้ง{InCombat:\n(ได้รับ {TotalBlock:diff()} [gold]บล็อก[/gold])|}",
   "ALCHEMIST-NUMB.title": "เหน็บชา",

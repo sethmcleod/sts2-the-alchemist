@@ -137,7 +137,7 @@
   "ALCHEMIST-MUSCLE_MEMORY.title": "Memoria muscolare",
   "ALCHEMIST-NEEDLE_POINT.description": "Infliggi {Damage:diff()} di danno.\nApplichi {WeakPower:diff()} di [gold]Debolezza[/gold].\nApplichi {VulnerablePower:diff()} di [gold]Vulnerabilità[/gold].",
   "ALCHEMIST-NEEDLE_POINT.title": "Punta d'Ago",
-  "ALCHEMIST-NIGHTCAP.description": "Ottieni {antitoxin:diff()} di [gold]Antitossina[/gold].\nInfliggi danno pari {IfUpgraded:show:al triplo|al doppio} della tua [gold]Antitossina[/gold].{FormulaDamage}",
+  "ALCHEMIST-NIGHTCAP.description": "Ottieni {antitoxin:diff()} di [gold]Antitossina[/gold].\nInfliggi a TUTTI i nemici danno pari al doppio della tua [gold]Antitossina[/gold].{FormulaDamage}",
   "ALCHEMIST-NIGHTCAP.title": "Bicchiere della Staffa",
   "ALCHEMIST-NUMB.description": "Scarti tutte le carte non [gold]Fermentazione[/gold] nella tua [gold]mano[/gold].\nOttieni {Block:diff()} di [gold]Blocco[/gold] per ogni carta scartata.{InCombat:\n(Ottieni {TotalBlock:diff()} di [gold]Blocco[/gold])|}",
   "ALCHEMIST-NUMB.title": "Torpore",

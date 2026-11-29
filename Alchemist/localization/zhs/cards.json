@@ -137,7 +137,7 @@
   "ALCHEMIST-MUSCLE_MEMORY.title": "肌肉记忆",
   "ALCHEMIST-NEEDLE_POINT.description": "造成{Damage:diff()}点伤害。\n给予{WeakPower:diff()}层[gold]虚弱[/gold]。\n给予{VulnerablePower:diff()}层[gold]易伤[/gold]。",
   "ALCHEMIST-NEEDLE_POINT.title": "针尖",
-  "ALCHEMIST-NIGHTCAP.description": "获得{antitoxin:diff()}点[gold]抗毒素[/gold]。\n造成等同于你[gold]抗毒素[/gold]{IfUpgraded:show:3|2}倍的伤害。{FormulaDamage}",
+  "ALCHEMIST-NIGHTCAP.description": "获得{antitoxin:diff()}点[gold]抗毒素[/gold]。\n对所有敌人造成等同于你[gold]抗毒素[/gold]2倍的伤害。{FormulaDamage}",
   "ALCHEMIST-NIGHTCAP.title": "睡前酒",
   "ALCHEMIST-NUMB.description": "丢弃[gold]手牌[/gold]中所有非[gold]发酵[/gold]牌。\n每丢弃一张牌，获得{Block:diff()}点[gold]格挡[/gold]。{InCombat:\n（获得{TotalBlock:diff()}点[gold]格挡[/gold]）|}",
   "ALCHEMIST-NUMB.title": "麻木",

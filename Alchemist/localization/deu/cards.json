@@ -137,7 +137,7 @@
   "ALCHEMIST-MUSCLE_MEMORY.title": "Muskelgedächtnis",
   "ALCHEMIST-NEEDLE_POINT.description": "Füge {Damage:diff()} Schaden zu.\nWende {WeakPower:diff()} [gold]Schwach[/gold] an.\nWende {VulnerablePower:diff()} [gold]Verwundbar[/gold] an.",
   "ALCHEMIST-NEEDLE_POINT.title": "Nadelstich",
-  "ALCHEMIST-NIGHTCAP.description": "Erhalte {antitoxin:diff()} [gold]Antitoxin[/gold].\nFüge Schaden in Höhe des {IfUpgraded:show:Dreifachen|Doppelten} deines [gold]Antitoxins[/gold] zu.{FormulaDamage}",
+  "ALCHEMIST-NIGHTCAP.description": "Erhalte {antitoxin:diff()} [gold]Antitoxin[/gold].\nFüge ALLEN Gegnern Schaden in Höhe des Doppelten deines [gold]Antitoxins[/gold] zu.{FormulaDamage}",
   "ALCHEMIST-NIGHTCAP.title": "Schlummertrunk",
   "ALCHEMIST-NUMB.description": "Wirf alle Karten außer [gold]Gärung[/gold] auf deiner [gold]Hand[/gold] ab.\nErhalte {Block:diff()} [gold]Block[/gold] für jede abgeworfene Karte.{InCombat:\n(Erhalte {TotalBlock:diff()} [gold]Block[/gold])|}",
   "ALCHEMIST-NUMB.title": "Betäuben",
