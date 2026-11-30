@@ -1407,16 +1407,52 @@
     gap: 10px;
   }
 
-  .more-filters summary {
-    min-height: 40px;
-    padding: 10px 0;
-    color: var(--color-up);
-    font-size: 14px;
-    cursor: pointer;
+  .filter-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
   }
 
-  .more-filters[open] {
-    flex-basis: 100%;
+  .filters-toggle {
+    display: none;
+  }
+
+  @media (width < 40rem) {
+    .stats-filters {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .stats-filters .filter-fields {
+      grid-column: 1 / -1;
+      order: 1;
+    }
+
+    .stats-filters:not(.shown) .filter-fields {
+      display: none;
+    }
+
+    .filter-fields .field {
+      flex: 1 1 calc(50% - 6px);
+      min-width: 0;
+    }
+
+    .filter-fields .field-control {
+      width: 100%;
+    }
+
+    .filters-toggle {
+      display: block;
+      min-height: 40px;
+      padding: 6px 12px;
+      border: 1px solid var(--color-line);
+      border-radius: 8px;
+      background: var(--color-panel);
+      color: var(--color-up);
+      font: 14px var(--font-sans);
+      cursor: pointer;
+    }
   }
 
   .about dt {
@@ -1432,6 +1468,7 @@
 
   .columns {
     position: relative;
+    display: flow-root;
     margin: 0;
     padding-left: 44px;
   }
@@ -1486,14 +1523,6 @@
   .column:hover .column-bar,
   .column.active .column-bar {
     background: var(--color-up);
-  }
-
-  .columns-readout {
-    min-height: 1.5em;
-    margin: 6px 0 0;
-    color: var(--color-ink-2);
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
   }
 
   .column-marker {
@@ -1688,7 +1717,7 @@
     box-shadow: 0 0 0 2px var(--color-ink);
   }
 
-  .scatter-tip {
+  .chart-tip {
     --tx: -50%;
     position: absolute;
     z-index: 3;
@@ -1707,19 +1736,19 @@
     transform: translate(var(--tx), calc(-100% - var(--r) - 8px));
   }
 
-  .scatter-tip.below {
+  .chart-tip.below {
     transform: translate(var(--tx), calc(var(--r) + 8px));
   }
 
-  .scatter-tip.start {
+  .chart-tip.start {
     --tx: -12px;
   }
 
-  .scatter-tip.end {
+  .chart-tip.end {
     --tx: calc(-100% + 12px);
   }
 
-  .scatter-tip strong {
+  .chart-tip strong {
     color: var(--color-ink);
     font-size: 14px;
   }

@@ -35,6 +35,9 @@ CUSTOM_SAFE_SCHEMA = 5
 CUSTOM_GAME_SINCE = (0, 113)
 
 DEFAULT_PATCH_MIN_RUNS = 500
+DEFAULT_PATCH_DAYS = 3
+PATCH_START_RUNS = 10
+REJECTED = "runs:rejected:"
 
 HISTOGRAMS = {
     "run_minutes": (10, 180),
@@ -175,11 +178,48 @@ def patch_numbers(game_version: str) -> tuple:
 
 
 def default_patch(runs: list[dict], extras: list[dict]) -> str | None:
-    counts = Counter(patch_of(run["game_version"]) for run, extra in zip(runs, extras)
-                     if mode_of(run, extra) == "standard" and not is_coop(run))
+    standard = [(patch_of(run["game_version"]), run["created_at"][:10]) for run, extra in zip(runs, extras)
+                if mode_of(run, extra) == "standard" and not is_coop(run)]
+    if not standard:
+        return None
+    since = (date.fromisoformat(max(day for _, day in standard)) - timedelta(days=DEFAULT_PATCH_DAYS - 1)).isoformat()
+    recent = Counter(patch for patch, day in standard if day >= since)
+    leader, leader_runs = recent.most_common(1)[0]
+    if leader_runs * 2 > sum(recent.values()):
+        return leader
+    counts = Counter(patch for patch, _ in standard)
     newest_first = sorted(counts, key=version_key, reverse=True)
     return next((patch for patch in newest_first if counts[patch] >= DEFAULT_PATCH_MIN_RUNS),
-                max(counts, key=counts.get, default=None))
+                max(counts, key=counts.get))
+
+
+def patch_starts(runs: list[dict]) -> dict[str, str]:
+    per_day = Counter((patch_of(run["game_version"]), run["created_at"][:10]) for run in runs)
+    starts = {}
+    for (patch, day), count in sorted(per_day.items(), key=lambda kv: kv[0][1]):
+        if count >= PATCH_START_RUNS and patch not in starts:
+            starts[patch] = day
+    first_day = min(run["created_at"][:10] for run in runs)
+    from_start = {patch for patch, day in per_day if day == first_day}
+    return {patch: day for patch, day in sorted(starts.items(), key=lambda kv: version_key(kv[0]))
+            if patch not in from_start}
+
+
+def rejected_summary(days: int = 14) -> str:
+    today = datetime.now(timezone.utc).date()
+    keys = [f"{REJECTED}{(today - timedelta(days=n)).isoformat()}" for n in range(days)]
+    try:
+        answers = common.redis([["HGETALL", key] for key in keys])
+    except (SystemExit, OSError, ValueError) as error:
+        return f"Rejected uploads: could not read ({error})"
+    counts = Counter()
+    for answer in answers:
+        flat = answer or []
+        for reason, count in zip(flat[::2], flat[1::2]):
+            counts[reason] += int(count)
+    if not counts:
+        return f"Rejected uploads (last {days} days): none"
+    return f"Rejected uploads (last {days} days): " + ", ".join(f"{reason} {n:,}" for reason, n in counts.most_common())
 
 
 def mode_summary(runs: list[dict], extras: list[dict], dropped: Counter) -> str:
@@ -490,6 +530,7 @@ def build(runs: list[dict], extras: list[dict]) -> dict[str, dict]:
     for run in runs:
         kind = (run.get("data") or {}).get("buildType") or ""
         builds.setdefault(run["game_version"], Counter())[kind] += 1
+    changelog = mod_meta.changelog()
     meta = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "total_runs": len(runs),
@@ -499,6 +540,8 @@ def build(runs: list[dict], extras: list[dict]) -> dict[str, dict]:
         "versions": sorted({run["mod_version"] for run in runs}, key=version_key),
         "modes": [mode for mode in MODES if any(key[6] == mode for key in groups)],
         "default_patch": default_patch(runs, extras),
+        "patch_starts": patch_starts(runs),
+        "release_days": {release["version"]: release["date"] for release in changelog if release.get("date")},
         "builds": {build: kinds.most_common(1)[0][0] for build, kinds in
                    sorted(builds.items(), key=lambda kv: version_key(kv[0]))},
         "prefix": mod_meta.PREFIX,
@@ -536,7 +579,7 @@ def build(runs: list[dict], extras: list[dict]) -> dict[str, dict]:
     }
     out = {name: {} for name in FILES}
     out["summary.json"] = summary
-    out["notes.json"] = {"versions": mod_meta.changelog()}
+    out["notes.json"] = {"versions": changelog}
     for lang in mod_meta.languages():
         out[f"loc/{lang}.json"] = mod_meta.translation(lang)
     for name, table_names in FILES.items():
@@ -578,6 +621,7 @@ def main() -> int:
         print(secrets)
     print(records_summary(runs, extras))
     print(mode_summary(runs, extras, dropped))
+    print(rejected_summary())
     return 0
 
 

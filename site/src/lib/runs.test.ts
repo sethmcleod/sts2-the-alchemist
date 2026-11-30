@@ -105,8 +105,12 @@ describe('Runs', () => {
     groups.key.push('expansion');
     groups.rows.forEach((row, i) => row.push(i === 1 ? 1 : 0));
     const split = new Runs(grouped);
-    expect(split.totals(split.select({ ...DEFAULT_FILTERS, expansions: 'with', version: 'all' })).runs).toBe(300);
-    expect(split.totals(split.select({ ...DEFAULT_FILTERS, expansions: 'without', version: 'all' })).runs).toBe(1550);
+    expect(
+      split.totals(split.select({ ...DEFAULT_FILTERS, expansions: 'with', players: 'all', version: 'all' })).runs,
+    ).toBe(300);
+    expect(
+      split.totals(split.select({ ...DEFAULT_FILTERS, expansions: 'without', players: 'all', version: 'all' })).runs,
+    ).toBe(1550);
   });
 
   it('keeps game modes apart and starts on the default game patch', () => {
@@ -123,7 +127,8 @@ describe('Runs', () => {
     const split = new Runs(grouped);
     const runsIn = (filters: Partial<typeof DEFAULT_FILTERS>) =>
       split.totals(split.select({ ...DEFAULT_FILTERS, ...filters })).runs;
-    expect(runsIn({})).toBe(400);
+    expect(runsIn({})).toBe(700);
+    expect(runsIn({ build: 'latest' })).toBe(400);
     expect(runsIn({ build: 'v0.113' })).toBe(300);
     expect(runsIn({ build: 'v0.113', mode: 'dread' })).toBe(250);
     expect(runsIn({ build: 'all', mode: 'blitz' })).toBe(900);

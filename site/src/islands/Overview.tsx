@@ -55,7 +55,12 @@ export default function Overview({ initial, locale, options }: Props) {
       <section class="panel p-5">
         <SectionHeading id="runs-per-day">{l.t('Runs per day')}</SectionHeading>
         <p class="note">{l.t('Runs shared each day over the last month, from every version.')}</p>
-        <Columns items={model.days} l={l} label={l.t('Runs shared per day over the last 30 days')} />
+        <Columns
+          items={model.days}
+          l={l}
+          label={l.t('Runs shared per day over the last 30 days')}
+          markers={model.dayMarkers}
+        />
       </section>
       <section class="panel p-5">
         <SectionHeading id="players-per-week">{l.t('Players per week')}</SectionHeading>
