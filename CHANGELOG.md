@@ -5,6 +5,8 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [0.16.6] - 2026-11-30
+
 ### Added
 
 - Added final art for Mortar and Patient Strike
