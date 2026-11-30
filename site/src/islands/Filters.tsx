@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'preact/hooks';
+import { useId, useState } from 'preact/hooks';
 import type { Lang } from '../lib/lang';
 import { notesHref } from '../lib/links';
 import { ASCENSION_BANDS } from '../lib/mod';
@@ -29,10 +29,10 @@ export function filterOptions(l: Lang, runs: Runs): FilterOptions {
   const modeName = (mode: string) => l.game?.modes?.[MODE_NAMES[mode]] ?? MODE_NAMES[mode] ?? mode;
   const patches = [...branches.keys()].sort((a, b) => compareVersions(b, a));
   const modes = runs.meta.modes ?? [DEFAULT_FILTERS.mode];
-  const defaultPatches = Object.fromEntries(modes.map((mode) => [mode, runs.patch(DEFAULT_FILTERS.build, mode)]));
+  const defaultPatches = Object.fromEntries(modes.map((mode) => [mode, runs.patch('latest', mode)]));
   const recentStarts: Record<string, string> = {};
   for (const mode of modes)
-    for (const build of [DEFAULT_FILTERS.build, 'all', ...patches.filter((patch) => patch !== defaultPatches[mode])])
+    for (const build of ['latest', 'all', ...patches.filter((patch) => patch !== defaultPatches[mode])])
       recentStarts[scopeKey({ build, mode })] = runs.recentStartFor({ build, mode });
   return {
     defaultPatches,
@@ -50,8 +50,7 @@ const recentStart = (options: FilterOptions, filters: FilterValues) =>
 
 function validPatch(choice: string, mode: string, options: FilterOptions) {
   const patch = patchOf(choice);
-  if (choice === 'all' || patch === options.defaultPatches[mode])
-    return choice === 'all' ? 'all' : DEFAULT_FILTERS.build;
+  if (choice === 'all' || patch === options.defaultPatches[mode]) return choice === 'all' ? 'all' : 'latest';
   return options.patches.some(([known]) => known === patch) ? patch : DEFAULT_FILTERS.build;
 }
 
@@ -65,13 +64,6 @@ const EXPANSIONS: [FilterValues['expansions'], (l: Lang) => [option: string, cla
   ['without', (l) => [l.t('Without expansion mods'), l.t(', without expansion mods')]],
   ['with', (l) => [l.t('With expansion mods'), l.t(', with expansion mods')]],
 ];
-const POOLS: Record<string, (l: Lang) => [option: string, clause: string]> = {
-  all: (l) => [l.t('Any pool'), ''],
-  full: (l) => [l.t('Full pool (every epoch)'), l.t(', with the full card pool')],
-  partial: (l) => [l.t('Partly unlocked'), l.t(', with a partly unlocked pool')],
-  starter: (l) => [l.t('Starting pool (no epochs)'), l.t(', with the starting pool')],
-};
-const MIN_RUNS = [1, 5, 10, 20, 50];
 
 export function validFilters(filters: FilterValues, options: FilterOptions): FilterValues {
   const mode = options.modes.some(([known]) => known === filters.mode) ? filters.mode : DEFAULT_FILTERS.mode;
@@ -92,10 +84,9 @@ export function validFilters(filters: FilterValues, options: FilterOptions): Fil
     expansions: EXPANSIONS.some(([value]) => value === filters.expansions)
       ? filters.expansions
       : DEFAULT_FILTERS.expansions,
-    min: MIN_RUNS.includes(filters.min) ? filters.min : DEFAULT_FILTERS.min,
+    min: DEFAULT_FILTERS.min,
     mode,
     players: PLAYERS.some(([players]) => players === filters.players) ? filters.players : DEFAULT_FILTERS.players,
-    pool: Object.hasOwn(POOLS, filters.pool) ? filters.pool : DEFAULT_FILTERS.pool,
     version,
   };
 }
@@ -141,29 +132,20 @@ export default function Filters({ filters, l, onChange, options, runs, status, v
     filters.ascension === 'all'
       ? l.t(', at every ascension')
       : l.t(', at {band}', { band: l.t(ASCENSION_BANDS[Number(filters.ascension)]) }),
-    POOLS[filters.pool](l)[1],
     EXPANSIONS.find(([value]) => value === filters.expansions)![1](l)[1],
     filters.build === 'all'
       ? ''
       : l.t(', on game build {build}', { build: filters.build === 'latest' ? defaultPatch : filters.build }),
-    filters.min === DEFAULT_FILTERS.min
-      ? ''
-      : l.n(filters.min, ', hiding results with fewer than {n} run', ', hiding results with fewer than {n} runs'),
   ].join('');
-  const moreFilters = useRef<HTMLDetailsElement>(null);
-  const moreFiltersSet =
-    filters.expansions !== DEFAULT_FILTERS.expansions ||
-    filters.pool !== DEFAULT_FILTERS.pool ||
-    filters.min !== DEFAULT_FILTERS.min;
-  useEffect(() => {
-    if (moreFiltersSet && moreFilters.current) moreFilters.current.open = true;
-  }, [moreFiltersSet]);
+  const [shown, setShown] = useState(false);
+  const formId = useId();
 
   return (
-    <div class="stats-filters">
+    <div class={shown ? 'stats-filters shown' : 'stats-filters'}>
       <form
         aria-label={l.t('Filter the runs')}
-        class="needs-js flex flex-wrap items-end gap-3"
+        class="needs-js filter-fields"
+        id={formId}
         onSubmit={(e) => e.preventDefault()}
       >
         <label class="field" hidden={Boolean(versions)}>
@@ -192,7 +174,7 @@ export default function Filters({ filters, l, onChange, options, runs, status, v
           <span>{l.t('Game build')}</span>
           <select class="field-control" onChange={setFilter('build')} value={filters.build}>
             {options.patches.map(([patch, label]) => (
-              <option value={patch === defaultPatch ? DEFAULT_FILTERS.build : patch}>{label}</option>
+              <option value={patch === defaultPatch ? 'latest' : patch}>{label}</option>
             ))}
             <option value="all">{l.t('All builds')}</option>
           </select>
@@ -222,35 +204,14 @@ export default function Filters({ filters, l, onChange, options, runs, status, v
             ))}
           </select>
         </label>
-        <details class="more-filters" ref={moreFilters}>
-          <summary>{l.t('More filters')}</summary>
-          <div class="flex flex-wrap items-end gap-3">
-            <label class="field">
-              <span>{l.t('Expansion mods')}</span>
-              <select class="field-control" onChange={setFilter('expansions')} value={filters.expansions}>
-                {EXPANSIONS.map(([value, name]) => (
-                  <option value={value}>{name(l)[0]}</option>
-                ))}
-              </select>
-            </label>
-            <label class="field">
-              <span>{l.t('Card pool')}</span>
-              <select class="field-control" onChange={setFilter('pool')} value={filters.pool}>
-                {Object.entries(POOLS).map(([value, pool]) => (
-                  <option value={value}>{pool(l)[0]}</option>
-                ))}
-              </select>
-            </label>
-            <label class="field">
-              <span>{l.t('Hide results with fewer than')}</span>
-              <select class="field-control" onChange={setFilter('min')} value={String(filters.min)}>
-                {MIN_RUNS.map((n) => (
-                  <option value={n}>{l.n(n, '{n} run', '{n} runs')}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-        </details>
+        <label class="field">
+          <span>{l.t('Expansion mods')}</span>
+          <select class="field-control" onChange={setFilter('expansions')} value={filters.expansions}>
+            {EXPANSIONS.map(([value, name]) => (
+              <option value={value}>{name(l)[0]}</option>
+            ))}
+          </select>
+        </label>
       </form>
       <p aria-live="polite" class="m-0 text-sm text-ink-2">
         {fillSlots(
@@ -266,6 +227,15 @@ export default function Filters({ filters, l, onChange, options, runs, status, v
           <span class="text-down"> {l.t('The data did not load. Check the connection and try again.')}</span>
         )}
       </p>
+      <button
+        aria-controls={formId}
+        aria-expanded={shown}
+        class="needs-js filters-toggle"
+        onClick={() => setShown(!shown)}
+        type="button"
+      >
+        {shown ? l.t('Hide filters') : l.t('Show filters')}
+      </button>
     </div>
   );
 }

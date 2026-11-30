@@ -86,9 +86,11 @@ export interface Meta {
   last_day: string;
   mod: { description: string; name: string; version: string };
   modes?: string[];
+  patch_starts?: Record<string, string>;
   players: number;
   prefix: string;
   previews: { full: string; image: string }[];
+  release_days?: Record<string, string>;
   releases: Record<string, string>;
   repo: null | string;
   schema_since: Record<string, null | string>;

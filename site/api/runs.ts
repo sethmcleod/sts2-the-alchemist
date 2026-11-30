@@ -2,6 +2,8 @@ import { INBOX, redis } from './_redis.js';
 
 const INBOX_LIMIT = 20_000;
 const MAX_BODY = 400_000;
+const REJECTED = 'runs:rejected:';
+const REJECTED_DAYS = 90;
 
 type Check = (value: unknown) => boolean;
 const textUpTo =
@@ -37,32 +39,42 @@ const modeOf = (row: Record<string, unknown>) => {
   return modes.find((mode) => mode !== undefined) ?? 'standard';
 };
 
+async function refuse(reason: string, message: string, status = 400) {
+  const key = REJECTED + new Date().toISOString().slice(0, 10);
+  try {
+    if ((await redis(['HINCRBY', key, reason, 1])) === 1) await redis(['EXPIRE', key, REJECTED_DAYS * 86_400]);
+  } catch (error) {
+    console.error(`Could not count a refused run: ${error}`);
+  }
+  return new Response(message, { status });
+}
+
 export async function POST(request: Request) {
   const body = await request.text();
-  if (body.length > MAX_BODY) return new Response('The run is too large.', { status: 413 });
+  if (body.length > MAX_BODY) return refuse('too large', 'The run is too large.', 413);
   let run: Record<string, unknown>;
   try {
     run = JSON.parse(body);
   } catch {
-    return new Response('The body is not JSON.', { status: 400 });
+    return refuse('not json', 'The body is not JSON.');
   }
   if (typeof run !== 'object' || run === null || Array.isArray(run))
-    return new Response('The body is not one run.', { status: 400 });
+    return refuse('not one run', 'The body is not one run.');
 
   const row: Record<string, unknown> = { created_at: new Date().toISOString(), id: crypto.randomUUID() };
   for (const [name, check] of Object.entries(FIELDS)) {
     const value = run[name] ?? DEFAULTS[name];
-    if (!check(value)) return new Response(`Missing or wrong: ${name}.`, { status: 400 });
+    if (!check(value)) return refuse(name, `Missing or wrong: ${name}.`);
     row[name] = value;
   }
   const mode = modeOf(row);
   if (typeof mode !== 'string' || !MODES.includes(mode.toLowerCase()))
-    return new Response('Missing or wrong: game mode.', { status: 400 });
+    return refuse('game mode', 'Missing or wrong: game mode.');
 
   const queueLength = (await redis(['RPUSH', INBOX, JSON.stringify(row)])) as number;
   if (queueLength > INBOX_LIMIT) {
     await redis(['RPOP', INBOX]);
-    return new Response('Too many runs are waiting. Try again tomorrow.', { status: 503 });
+    return refuse('queue full', 'Too many runs are waiting. Try again tomorrow.', 503);
   }
   return new Response(null, { status: 201 });
 }

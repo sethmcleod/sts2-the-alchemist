@@ -31,18 +31,16 @@ export interface Filters {
   min: number;
   mode: string;
   players: 'all' | 'coop' | 'solo';
-  pool: string;
   version: string;
 }
 
 export const DEFAULT_FILTERS: Filters = {
   ascension: 'all',
-  build: 'latest',
-  expansions: 'all',
+  build: 'all',
+  expansions: 'without',
   min: 10,
   mode: 'standard',
-  players: 'all',
-  pool: 'all',
+  players: 'solo',
   version: 'recent',
 };
 
@@ -150,7 +148,6 @@ export class Runs {
       (filters.ascension === 'all' || group.ascension === Number(filters.ascension)) &&
       (filters.players === 'all' || group.coop === (filters.players === 'coop' ? 1 : 0)) &&
       (filters.expansions === 'all' || (group.expansion ?? 0) === (filters.expansions === 'with' ? 1 : 0)) &&
-      (filters.pool === 'all' || group.pool === filters.pool) &&
       (patch === 'all' || patchOf(group.build) === patch) &&
       where(group)
         ? 1

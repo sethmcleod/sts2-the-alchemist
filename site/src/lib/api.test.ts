@@ -29,6 +29,13 @@ function fakeFetch(url: string, init?: RequestInit) {
     const [name, ...args] = JSON.parse(String(init!.body)) as [string, ...(number | string)[]];
     const result = {
       DEL: () => void keys.delete(String(args[0])),
+      EXPIRE: () => 1,
+      HINCRBY: () => {
+        const key = `${args[0]} ${args[1]}`;
+        const count = Number(keys.get(key) ?? 0) + Number(args[2]);
+        keys.set(key, String(count));
+        return count;
+      },
       LRANGE: () => [...inbox],
       LTRIM: () => void (inbox = inbox.slice(Number(args[1]))),
       RPOP: () => inbox.pop(),
@@ -106,6 +113,21 @@ describe('the upload endpoint', () => {
     expect(notJson.status).toBe(400);
     expect((await upload({ ...RUN, data: { pad: 'x'.repeat(500_000) } })).status).toBe(413);
     expect(inbox).toEqual([]);
+  });
+
+  it('counts the runs it refuses by reason and day', async () => {
+    await upload({ ...RUN, floor: -1 });
+    await upload({ ...RUN, floor: -2 });
+    await upload({ ...RUN, alchemist: { mode: 'custom' } });
+    const day = `runs:rejected:${new Date().toISOString().slice(0, 10)}`;
+    expect(keys.get(`${day} floor`)).toBe('2');
+    expect(keys.get(`${day} game mode`)).toBe('1');
+  });
+
+  it('still answers when the refusal cannot be counted', async () => {
+    vi.mocked(fetch).mockImplementationOnce(async () => Response.json({ error: 'down' }, { status: 500 }));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect((await upload({ ...RUN, floor: -1 })).status).toBe(400);
   });
 
   it('turns runs away while the queue is flooded', async () => {

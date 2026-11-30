@@ -10,6 +10,7 @@ import { compareVersions, histogramMedian, rate, sumBy } from '../stats';
 
 export interface OverviewModel {
   ascensions: BarItem[];
+  dayMarkers: { before: number; label: string }[];
   days: Column[];
   funnel: BarItem[];
   funnelNote: string;
@@ -58,22 +59,34 @@ export function overview(l: Lang, runs: Runs, filters: Filters): OverviewModel {
   const everyBuild = runs.select({ ...filters, build: 'all', version: 'all' });
   const byDay = sumBy(runs.tables.days, everyBuild, (r) => r.day as string);
   const lastDay = new Date(`${runs.meta.last_day}T00:00:00Z`);
+  const releasesOn = new Map<string, string[]>();
+  for (const [version, day] of Object.entries(runs.meta.release_days ?? {}))
+    releasesOn.set(day, [...(releasesOn.get(day) ?? []), version]);
   const days: Column[] = [];
+  const dayKeys: string[] = [];
   for (let i = 29; i >= 0; i--) {
     const day = new Date(lastDay);
     day.setUTCDate(lastDay.getUTCDate() - i);
-    const counts = byDay.get(day.toISOString().slice(0, 10)) ?? { runs: 0, wins: 0 };
+    const key = day.toISOString().slice(0, 10);
+    const counts = byDay.get(key) ?? { runs: 0, wins: 0 };
     const label = day.toLocaleDateString(l.lang, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    dayKeys.push(key);
     days.push({
       label,
       tip: [
         label,
         l.n(counts.runs, '{n} run', '{n} runs'),
         counts.runs ? l.t('{share} won', { share: l.pct(counts.wins / counts.runs) }) : l.t('no runs'),
+        ...(releasesOn.get(key) ?? [])
+          .sort(compareVersions)
+          .map((version) => l.t('The Alchemist {version} released', { version })),
       ],
       value: counts.runs,
     });
   }
+  const dayMarkers = Object.entries(runs.meta.patch_starts ?? {})
+    .filter(([, day]) => dayKeys.includes(day))
+    .map(([patch, day]) => ({ before: dayKeys.indexOf(day), label: l.t('Game {version}', { version: patch }) }));
 
   const weeks: Column[] = (runs.meta.weekly_players ?? []).slice(-12).map((week) => {
     const start = new Date(`${week.week}T00:00:00Z`);
@@ -95,6 +108,7 @@ export function overview(l: Lang, runs: Runs, filters: Filters): OverviewModel {
 
   return {
     ascensions,
+    dayMarkers,
     days,
     funnel: totals.runs
       ? stages.map(([label, n], i) => ({

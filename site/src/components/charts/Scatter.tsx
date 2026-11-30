@@ -151,11 +151,7 @@ export default function Scatter({ l, label, points, reference, xLabel }: Props) 
         {activeDot && (
           <div
             aria-hidden="true"
-            class={[
-              'scatter-tip',
-              activeDot.py < 25 && 'below',
-              activeDot.px < 20 ? 'start' : activeDot.px > 80 && 'end',
-            ]
+            class={['chart-tip', activeDot.py < 25 && 'below', activeDot.px < 20 ? 'start' : activeDot.px > 80 && 'end']
               .filter(Boolean)
               .join(' ')}
             style={{ '--r': `${activeDot.r}px`, left: `${activeDot.px}%`, top: `${activeDot.py}%` }}

@@ -30,14 +30,19 @@ const tickText = (l: Lang, value: number) => (Number.isInteger(value) ? l.num(va
 
 export default function Columns({ empty, items, l, label, markers = [] }: Props) {
   const [active, setActive] = useState<null | number>(null);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   useEffect(() => setActive(null), [items]);
   if (!items.some((item) => item.value)) return <p class="empty">{empty ?? emptyText(l)}</p>;
   const max = niceMax(Math.max(...items.map((item) => item.value)));
   const showLabelEvery = labelEvery(items.length, Math.max(...items.map((item) => item.label.length)));
+  const heightOf = (item: Column) => (item.value / max) * 100;
   const selectColumn = (e: PointerEvent) => {
     const index = (e.target as HTMLElement).closest<HTMLElement>('[data-index]')?.dataset.index;
-    if (index) setActive(Number(index));
+    setActive(index ? Number(index) : null);
   };
+  const activeItem = active === null ? undefined : items[active];
+  const activeLeft = active === null ? 0 : ((active + 0.5) / items.length) * 100;
 
   return (
     <figure class="columns" style={{ '--n': items.length }}>
@@ -46,10 +51,20 @@ export default function Columns({ empty, items, l, label, markers = [] }: Props)
           <span style={{ '--at': `${(1 - fraction) * 100}%` }}>{tickText(l, fraction * max)}</span>
         ))}
       </div>
-      <ol aria-label={label} class="columns-plot" onPointerDown={selectColumn} onPointerOver={selectColumn}>
+      <ol
+        aria-label={label}
+        class="columns-plot"
+        onPointerDown={selectColumn}
+        onPointerLeave={(e) => e.pointerType !== 'touch' && setActive(null)}
+        onPointerOver={selectColumn}
+      >
         {items.map((item, i) => (
-          <li class={i === active ? 'column active' : 'column'} data-index={i} title={item.tip.join('\n')}>
-            <span class="column-bar" style={{ '--h': `${(item.value / max) * 100}%` }} />
+          <li
+            class={i === active ? 'column active' : 'column'}
+            data-index={i}
+            title={hydrated ? undefined : item.tip.join('\n')}
+          >
+            <span class="column-bar" style={{ '--h': `${heightOf(item)}%` }} />
             <span class="sr-only">{item.tip.join(', ')}</span>
           </li>
         ))}
@@ -62,15 +77,30 @@ export default function Columns({ empty, items, l, label, markers = [] }: Props)
             <span>{marker.label}</span>
           </li>
         ))}
+        {activeItem && (
+          <li
+            aria-hidden="true"
+            class={[
+              'chart-tip',
+              heightOf(activeItem) > 75 && 'below',
+              activeLeft < 20 ? 'start' : activeLeft > 80 && 'end',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+            style={{ '--r': '0px', left: `${activeLeft}%`, top: `${100 - heightOf(activeItem)}%` }}
+          >
+            <strong>{activeItem.tip[0]}</strong>
+            {activeItem.tip.slice(1).map((line) => (
+              <span>{line}</span>
+            ))}
+          </li>
+        )}
       </ol>
       <div aria-hidden="true" class="columns-labels">
         {items.map((item, i) => (
           <span>{i % showLabelEvery === 0 ? item.label : ''}</span>
         ))}
       </div>
-      <p aria-hidden="true" class="columns-readout">
-        {items[active ?? -1]?.tip.join(' · ')}
-      </p>
     </figure>
   );
 }
