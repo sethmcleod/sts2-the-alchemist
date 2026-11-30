@@ -7,7 +7,7 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ### Added
 
-- Added final art for Patient Strike
+- Added final art for Mortar and Patient Strike
 
 ### Changed
 
