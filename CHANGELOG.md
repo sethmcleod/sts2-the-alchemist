@@ -5,6 +5,17 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [0.16.6] - 2026-11-30
+
+### Added
+
+- Added final art for Mortar and Patient Strike
+
+### Changed
+
+- Improved wording of Toughen card: "Gain 8(10) Block. Gains additional Block equal to your Poison."
+- Reworked Nightcap card: "Gain 2(4) Antitoxin. Deal damage equal to double your Antitoxin to ALL enemies. Exhaust."
+
 ## [0.16.5] - 2026-11-27
 
 ### Added
