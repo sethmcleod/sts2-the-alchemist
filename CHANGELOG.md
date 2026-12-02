@@ -5,6 +5,10 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+### Added
+
+- Added final art for Nightcap
+
 ## [0.16.6] - 2026-11-30
 
 ### Added
