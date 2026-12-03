@@ -7,7 +7,7 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ### Added
 
-- Added final art for Heavy Dose and Nightcap
+- Added final art for Corrode, Heavy Dose, and Nightcap
 
 ## [0.16.6] - 2026-11-30
 
