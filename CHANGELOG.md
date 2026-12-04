@@ -5,6 +5,12 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [0.16.8] - 2026-12-04
+
+### Fixed
+
+- Fixed cards that preview a Mix not opening when inspected if the mod and game branches differ
+
 ## [0.16.7] - 2026-12-03
 
 ### Added

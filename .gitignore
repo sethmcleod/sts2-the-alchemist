@@ -9,4 +9,5 @@ scripts/tests
 tools/analytics/*.local.*
 workshop/content/
 workshop/mod_id.txt
+workshop/upload/
 workshop/mod-uploader.log
