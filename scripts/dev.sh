@@ -82,6 +82,10 @@ do_release() {
     [ -n "$(section Unreleased | tr -d '[:space:]')" ] || die "CHANGELOG.md has nothing under Unreleased"
   fi
 
+  # No upload folder exists until this release is complete, so an early upload fails
+  local upload="$REPO/workshop/upload/$(branch)"
+  rm -rf "$upload" "$upload.partial" "$REPO/workshop/content" "$REPO/workshop/mod_id.txt"
+
   do_build
   step "lint"; do_lint
   ok "v$cur -> v$new"
@@ -98,11 +102,11 @@ do_release() {
   local tag="v$new$suffix" src="$GAME_MODS/Alchemist" f
   local zip="$DIST/Alchemist-$tag.zip" notes="$DIST/RELEASE_NOTES-$tag.txt"
   step "package $zip"
-  rm -rf "$DIST/stage" "$zip"; mkdir -p "$DIST/stage/Alchemist" "$REPO/workshop/content"
+  rm -rf "$DIST/stage" "$zip"; mkdir -p "$DIST/stage/Alchemist" "$upload.partial/content"
   for f in Alchemist.dll Alchemist.json Alchemist.pck; do
     [ -f "$src/$f" ] || die "missing $src/$f"
     cp "$src/$f" "$DIST/stage/Alchemist/"
-    cp "$src/$f" "$REPO/workshop/content/"
+    cp "$src/$f" "$upload.partial/content/"
   done
   (cd "$DIST/stage" && zip -r -q "$zip" Alchemist)
   rm -rf "$DIST/stage"
@@ -118,7 +122,7 @@ do_release() {
     END { flush() }
   ' > "$notes"
 
-  printf '%s\n' "$item" > "$REPO/workshop/mod_id.txt"
+  printf '%s\n' "$item" > "$upload.partial/mod_id.txt"
   python3 - "$REPO/workshop/workshop.json" "v$new" "$notes" "$title" \
     "$(target descriptionBanner)" "$(target minBranch)" "$(target maxBranch)" <<'PYEOF'
 import json, re, sys
@@ -136,11 +140,15 @@ with open(path, "w", encoding="utf-8") as f:
     json.dump(cfg, f, indent=2, ensure_ascii=False)
     f.write("\n")
 PYEOF
+  mkdir -p "$upload.partial/previews"
+  cp "$REPO/workshop/previews/"*.png "$upload.partial/previews/"
+  cp "$REPO/workshop/image.png" "$REPO/workshop/workshop.json" "$upload.partial/"
+  mv "$upload.partial" "$upload"
 
   echo
   ok "$tag ready. Check the diff, then: scripts/dev.sh release-publish"
   echo "Steam upload:"
-  echo "  cd ~/code/sts2-mod-uploader && DOTNET_ROLL_FORWARD=LatestMajor dotnet run -c Release --no-build -- upload --id $item -w $REPO/workshop"
+  echo "  cd ~/code/sts2-mod-uploader && DOTNET_ROLL_FORWARD=LatestMajor dotnet run -c Release --no-build -- upload --id $item -w $upload"
 }
 
 do_release_publish() {
