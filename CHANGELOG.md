@@ -5,6 +5,10 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+### Changed
+
+- Nerfed Toughen card: Block decreased from 8(10) -> 7(10)
+
 ## [0.16.8] - 2026-12-04
 
 ### Fixed
