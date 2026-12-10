@@ -5,6 +5,8 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [0.16.9] - 2026-12-10
+
 ### Changed
 
 - Buffed Compound Mix: it now has Replay if either Mix combined into it had Replay
