@@ -9,6 +9,10 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 - Nerfed Toughen card: Block decreased from 8(10) -> 7(10)
 
+### Fixed
+
+- Fixed controllers not being able to select potions below the first option when brewing
+
 ## [0.16.8] - 2026-12-04
 
 ### Fixed
