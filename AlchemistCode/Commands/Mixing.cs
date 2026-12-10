@@ -223,6 +223,7 @@ public static class Mixing
         if (owner.Creature.CombatState is not { } combat) return null;
         var compound = (CompoundMix)combat.CreateCard<CompoundMix>(owner);
         compound.Compose(first, second);
+        compound.BaseReplayCount = Math.Max(first.BaseReplayCount, second.BaseReplayCount);
         var pair = new[] { KindLabel(first), KindLabel(second) }.OrderBy(k => k).ToArray();
         Analytics.RunCounters.Tally(owner, Analytics.RunCounters.CompoundPair + string.Join("+", pair));
         RecordCreated(owner, compound, source);

@@ -14,7 +14,7 @@ public class Toughen : AlchemistCard
 
     public Toughen() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
-        WithCalculatedBlock(8, static (card, _) => Dose(card), ValueProp.Move, 2, 0);
+        WithCalculatedBlock(7, static (card, _) => Dose(card), ValueProp.Move, 3, 0);
         WithTip(typeof(PoisonPower));
     }
 

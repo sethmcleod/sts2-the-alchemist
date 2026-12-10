@@ -5,6 +5,17 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [0.16.9] - 2026-12-10
+
+### Changed
+
+- Buffed Compound Mix: it now has Replay if either Mix combined into it had Replay
+- Nerfed Toughen card: Block decreased from 8(10) -> 7(10)
+
+### Fixed
+
+- Fixed controllers not being able to select potions below the first option when brewing
+
 ## [0.16.8] - 2026-12-04
 
 ### Fixed
