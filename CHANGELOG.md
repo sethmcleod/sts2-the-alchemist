@@ -7,6 +7,7 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ### Changed
 
+- Buffed Compound Mix: it now has Replay if either Mix combined into it had Replay
 - Nerfed Toughen card: Block decreased from 8(10) -> 7(10)
 
 ### Fixed
