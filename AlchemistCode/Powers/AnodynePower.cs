@@ -9,7 +9,6 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Alchemist.AlchemistCode.Powers;
 
-// Settles in AfterModifyingHpLostBeforeOsty like BufferPower. AfterDamageReceived never reaches it in multiplayer
 public class AnodynePower : AlchemistPower
 {
     public const int DamagePerDose = 10;
@@ -26,9 +25,17 @@ public class AnodynePower : AlchemistPower
         target == Owner && dealer != null && dealer != Owner && !dealer.IsPlayer
         && props.HasFlag(ValueProp.Move);
 
+#if STS2_V0115
+    public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props,
+        Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
+#else
     public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource)
+#endif
     {
+#if STS2_V0115
+        if (timing != DamagePreviewTiming.None) return amount;
+#endif
         if (amount <= 0 || !IsEnemyAttack(target, props, dealer)) return amount;
         _pendingPrevented = (int)amount;
         return 0m;

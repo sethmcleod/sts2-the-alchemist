@@ -19,10 +19,8 @@ using MegaCrit.Sts2.GameInfo;
 
 namespace Alchemist.AlchemistCode.Analytics;
 
-// Mirrors MetricUtilities.UploadRunMetricsInternal so one set of tools reads both
 internal static class VanillaRunMetrics
 {
-    // Must match vanilla's serializer settings
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         Converters = { new ModelIdMetricsConverter() },
@@ -75,7 +73,12 @@ internal static class VanillaRunMetrics
         {
             Ascension = run.Ascension,
             TotalPlaytime = progress.TotalPlaytime,
+#if STS2_V0115
+            TotalWinRate = progress.GetTotalNumberOfRuns() > 0
+                ? (float)progress.GetTotalNumberOfWins() / progress.GetTotalNumberOfRuns() : 0f,
+#else
             TotalWinRate = progress.NumberOfRuns > 0 ? (float)progress.Wins / progress.NumberOfRuns : 0f,
+#endif
             NumReloads = run.NumReloads,
             BuildId = ReleaseInfoManager.Instance.ReleaseInfo?.Version ?? "NON-RELEASE-VERSION",
             BuildType = PlatformUtil.GetPlatformBranch().ToName(),

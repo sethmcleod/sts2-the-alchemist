@@ -23,6 +23,8 @@
   "ALCHEMIST-COMPATIBILITY.title": "Compatibility",
   "ALCHEMIST-ENABLE_EPOCHS.hover.desc": "Adds the Alchemist's 7-chapter story to the Timeline, unlocking cards, relics, and potions as you play. Turn off to unlock everything now; turning it back on restores your progress. Always on in multiplayer.",
   "ALCHEMIST-ENABLE_EPOCHS.title": "Enable Timeline Epochs",
+  "ALCHEMIST-GAME_UPDATED.body": "Slay the Spire 2 updated to [gold]{gameVersion}[/gold], and this version of The Alchemist was built for the version before it. Some things will not work correctly until The Alchemist updates.\n\nYou do not need to change Workshop items. The update will arrive on this one.",
+  "ALCHEMIST-GAME_UPDATED.header": "The Alchemist: Game Updated",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.hover.desc": "Offers the 9 Alchemist cards made for The Hero Expansion without that mod installed. Broken Blade and Mysterious Flashlight still need the mod. In multiplayer, they only appear when every player has the mod.",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.title": "Hero Expansion Cards Without the Mod",
   "ALCHEMIST-KEEP_POOLS_SEPARATE.hover.desc": "Keeps Alchemist cards out of runs without an Alchemist, such as other characters' Kaleidoscope rewards. Always on in multiplayer.",
