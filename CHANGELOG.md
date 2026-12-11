@@ -5,6 +5,8 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [0.16.10] - 2026-12-11
+
 ### Fixed
 
 - Fixed Anodyne potion not preventing attack damage on the v0.115.0 game beta
