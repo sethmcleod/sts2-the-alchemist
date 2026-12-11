@@ -23,6 +23,8 @@
   "ALCHEMIST-COMPATIBILITY.title": "互換性",
   "ALCHEMIST-ENABLE_EPOCHS.hover.desc": "アルケミストの全7章の物語を年代記に追加し、進行に応じてカード、レリック、ポーションをアンロックします。オフにすると年代記から非表示になり、アルケミストのすべてのコンテンツがすぐに使用可能になります。再度オンにすると進行状況は復元されます。マルチプレイでは常にオンになります。",
   "ALCHEMIST-ENABLE_EPOCHS.title": "年代記の断章を有効化",
+  "ALCHEMIST-GAME_UPDATED.body": "Slay the Spire 2が[gold]{gameVersion}[/gold]に更新されましたが、このアルケミストは以前のバージョン向けにビルドされています。アルケミストが更新されるまで、一部の機能が正しく動作しません。\n\nワークショップアイテムを変更する必要はありません。更新はこのアイテムに配信されます。",
+  "ALCHEMIST-GAME_UPDATED.header": "アルケミスト：ゲームが更新されました",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.hover.desc": "The Hero Expansion向けに作られたアルケミストのカード9枚を、そのMODが導入されていなくても出現させます。The Broken BladeとMysterious Flashlightのイベントカードは、MODなしでは入手できないため、ロックされたままになります。マルチプレイでは、全プレイヤーがそのMODを導入している場合のみ出現します。",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.title": "Hero ExpansionのカードをMODなしで有効化",
   "ALCHEMIST-KEEP_POOLS_SEPARATE.hover.desc": "アルケミストのプレイヤーがいない冒険では、アルケミストのカードを除外します。他キャラクターのクラス横断報酬（万華鏡など）に出現しなくなります。マルチプレイでは常にオンになります。",

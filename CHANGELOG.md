@@ -5,6 +5,13 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [0.16.10] - 2026-12-11
+
+### Fixed
+
+- Fixed Anodyne potion not preventing attack damage on the v0.115.0 game beta
+- Fixed the "Wrong Version" popup asking players on the v0.115.0 game beta to switch Workshop items; it now says the game has updated ahead of the mod
+
 ## [0.16.9] - 2026-12-10
 
 ### Changed

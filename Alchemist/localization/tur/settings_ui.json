@@ -23,6 +23,8 @@
   "ALCHEMIST-COMPATIBILITY.title": "Uyumluluk",
   "ALCHEMIST-ENABLE_EPOCHS.hover.desc": "Simyacı'nın 7 bölümlük hikâyesini Zaman Çizelgesi'ne ekler; ilerledikçe kartların, kalıntıların ve iksirlerin kilidi açılır. Zaman Çizelgesi'nden gizlemek ve tüm Simyacı içeriğini hemen kullanılabilir yapmak için kapat; yeniden açtığında ilerlemen geri gelir. Çok oyunculuda her zaman açıktır.",
   "ALCHEMIST-ENABLE_EPOCHS.title": "Zaman Çizelgesi Çağlarını Etkinleştir",
+  "ALCHEMIST-GAME_UPDATED.body": "Slay the Spire 2, [gold]{gameVersion}[/gold] sürümüne güncellendi ve Simyacı'nın bu sürümü önceki sürüm için derlendi. Simyacı güncellenene kadar bazı şeyler düzgün çalışmayacak.\n\nAtölye öğesini değiştirmene gerek yok. Güncelleme bu öğeye gelecek.",
+  "ALCHEMIST-GAME_UPDATED.header": "Simyacı: Oyun Güncellendi",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.hover.desc": "The Hero Expansion için yapılan 9 Simyacı kartını, o mod yüklü olmasa bile sunar. The Broken Blade ve Mysterious Flashlight olay kartları, mod olmadan erişilemedikleri için kilitli kalır. Çok oyunculuda yalnızca tüm oyuncularda mod yüklüyse görünürler.",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.title": "Mod Olmadan Hero Expansion Kartları",
   "ALCHEMIST-KEEP_POOLS_SEPARATE.hover.desc": "Simyacı kartlarını, Simyacı oyuncusu içermeyen oyunların dışında tutar; böylece diğer karakterlerin sınıflar arası ödüllerinde (örn. Kaleydoskop) görünmezler. Çok oyunculuda her zaman açıktır.",

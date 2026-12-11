@@ -23,6 +23,8 @@
   "ALCHEMIST-COMPATIBILITY.title": "Compatibilidad",
   "ALCHEMIST-ENABLE_EPOCHS.hover.desc": "Añade la historia de 7 capítulos del Alquimista a la Cronología, desbloqueando cartas, reliquias y pociones a medida que avanzas. Desactívalo para ocultarla de la Cronología y tener disponible de inmediato todo el contenido del Alquimista; al reactivarlo se restaura el progreso. Siempre activado en el modo multijugador.",
   "ALCHEMIST-ENABLE_EPOCHS.title": "Activar Épocas de la Cronología",
+  "ALCHEMIST-GAME_UPDATED.body": "Slay the Spire 2 se actualizó a [gold]{gameVersion}[/gold] y esta versión de El Alquimista se creó para la versión anterior. Algunas cosas no funcionarán correctamente hasta que El Alquimista se actualice.\n\nNo necesitas cambiar de artículo de Workshop. La actualización llegará a este.",
+  "ALCHEMIST-GAME_UPDATED.header": "El Alquimista: juego actualizado",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.hover.desc": "Ofrece las 9 cartas del Alquimista creadas para The Hero Expansion aunque ese mod no esté instalado. Las cartas de los eventos The Broken Blade y Mysterious Flashlight siguen bloqueadas, ya que no se puede acceder a ellas sin el mod. En el modo multijugador, solo aparecen si todos los jugadores tienen el mod instalado.",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.title": "Cartas de Hero Expansion sin el mod",
   "ALCHEMIST-KEEP_POOLS_SEPARATE.hover.desc": "Mantiene las cartas del Alquimista fuera de las partidas sin un jugador Alquimista, para que no aparezcan en las recompensas de otras clases (p. ej., Caleidoscopio). Siempre activado en el modo multijugador.",

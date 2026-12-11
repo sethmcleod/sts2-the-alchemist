@@ -23,6 +23,8 @@
   "ALCHEMIST-COMPATIBILITY.title": "Kompatibilität",
   "ALCHEMIST-ENABLE_EPOCHS.hover.desc": "Fügt dem Zeitstrahl die Geschichte des Alchemisten in 7 Kapiteln hinzu und schaltet mit deinem Fortschritt Karten, Relikte und Tränke frei. Deaktivieren blendet sie aus dem Zeitstrahl aus und macht alle Alchemist-Inhalte sofort verfügbar; erneutes Aktivieren stellt den Fortschritt wieder her. Im Mehrspielermodus immer aktiv.",
   "ALCHEMIST-ENABLE_EPOCHS.title": "Zeitstrahl-Epochen aktivieren",
+  "ALCHEMIST-GAME_UPDATED.body": "Slay the Spire 2 wurde auf [gold]{gameVersion}[/gold] aktualisiert, und diese Version von The Alchemist wurde für die vorherige Version gebaut. Einige Dinge funktionieren nicht richtig, bis The Alchemist aktualisiert wird.\n\nDu musst das Workshop-Objekt nicht wechseln. Das Update kommt über dieses.",
+  "ALCHEMIST-GAME_UPDATED.header": "The Alchemist: Spiel aktualisiert",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.hover.desc": "Bietet die 9 Alchemist-Karten für The Hero Expansion auch dann an, wenn diese Mod nicht installiert ist. Die Ereigniskarten aus The Broken Blade und Mysterious Flashlight bleiben gesperrt, da sie ohne die Mod nicht zugänglich sind. Im Mehrspielermodus erscheinen sie nur, wenn alle Spieler die Mod installiert haben.",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.title": "Hero-Expansion-Karten ohne die Mod",
   "ALCHEMIST-KEEP_POOLS_SEPARATE.hover.desc": "Hält Alchemist-Karten aus Runs heraus, an denen kein Alchemist-Spieler teilnimmt, damit sie nicht in den klassenübergreifenden Belohnungen anderer Charaktere auftauchen (z. B. Kaleidoskop). Im Mehrspielermodus immer aktiv.",

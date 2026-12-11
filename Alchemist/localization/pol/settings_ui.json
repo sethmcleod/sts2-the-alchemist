@@ -23,6 +23,8 @@
   "ALCHEMIST-COMPATIBILITY.title": "Kompatybilność",
   "ALCHEMIST-ENABLE_EPOCHS.hover.desc": "Dodaje 7-rozdziałową historię Alchemika do Osi Czasu, odblokowując karty, artefakty i mikstury w miarę postępów. Wyłącz, aby ukryć ją na Osi Czasu i udostępnić od razu całą zawartość Alchemika; ponowne włączenie przywraca postępy. W trybie wieloosobowym zawsze włączone.",
   "ALCHEMIST-ENABLE_EPOCHS.title": "Epoki na Osi Czasu",
+  "ALCHEMIST-GAME_UPDATED.body": "Gra Slay the Spire 2 została zaktualizowana do wersji [gold]{gameVersion}[/gold], a ta wersja Alchemika została zbudowana dla poprzedniej wersji. Niektóre rzeczy nie będą działać poprawnie, dopóki Alchemik nie zostanie zaktualizowany.\n\nNie musisz zmieniać przedmiotu w Warsztacie. Aktualizacja pojawi się w tym.",
+  "ALCHEMIST-GAME_UPDATED.header": "Alchemik: gra zaktualizowana",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.hover.desc": "Oferuje 9 kart Alchemika stworzonych dla The Hero Expansion nawet wtedy, gdy ten mod nie jest zainstalowany. Karty z wydarzeń The Broken Blade i Mysterious Flashlight pozostają zablokowane, ponieważ bez tego modu są niedostępne. W trybie wieloosobowym pojawiają się tylko wtedy, gdy wszyscy gracze mają zainstalowany ten mod.",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.title": "Karty z Hero Expansion bez modu",
   "ALCHEMIST-KEEP_POOLS_SEPARATE.hover.desc": "Wyklucza karty Alchemika z wypraw bez gracza Alchemika, aby nie pojawiały się w międzyklasowych łupach innych postaci (np. Kalejdoskop). W trybie wieloosobowym zawsze włączone.",
