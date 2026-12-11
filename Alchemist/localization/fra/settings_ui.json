@@ -23,6 +23,8 @@
   "ALCHEMIST-COMPATIBILITY.title": "Compatibilité",
   "ALCHEMIST-ENABLE_EPOCHS.hover.desc": "Ajoute l'histoire en 7 chapitres de l'Alchimiste à la Frise temporelle, débloquant cartes, reliques et potions au fil de votre progression. Désactivez pour la masquer de la Frise temporelle et rendre tout le contenu de l'Alchimiste disponible immédiatement ; la réactivation restaure votre progression. Toujours actif en multijoueur.",
   "ALCHEMIST-ENABLE_EPOCHS.title": "Activer les Ères de la Frise temporelle",
+  "ALCHEMIST-GAME_UPDATED.body": "Slay the Spire 2 a été mis à jour vers la version [gold]{gameVersion}[/gold], et cette version de L'Alchimiste a été conçue pour la version précédente. Certaines choses ne fonctionneront pas correctement tant que L'Alchimiste n'aura pas été mis à jour.\n\nVous n'avez pas besoin de changer d'objet Workshop. La mise à jour arrivera sur celui-ci.",
+  "ALCHEMIST-GAME_UPDATED.header": "L'Alchimiste : jeu mis à jour",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.hover.desc": "Propose les 9 cartes de l'Alchimiste conçues pour The Hero Expansion, même si ce mod n'est pas installé. Les cartes des événements The Broken Blade et Mysterious Flashlight restent verrouillées, car elles sont inaccessibles sans ce mod. En multijoueur, elles n'apparaissent que si tous les joueurs ont installé ce mod.",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.title": "Cartes de The Hero Expansion sans le mod",
   "ALCHEMIST-KEEP_POOLS_SEPARATE.hover.desc": "Empêche les cartes de l'Alchimiste d'apparaître dans les parties sans joueur Alchimiste, afin qu'elles ne figurent pas dans les récompenses inter-classes des autres personnages (ex. Kaléidoscope). Toujours actif en multijoueur.",

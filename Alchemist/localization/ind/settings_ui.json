@@ -23,6 +23,8 @@
   "ALCHEMIST-COMPATIBILITY.title": "Kompatibilitas",
   "ALCHEMIST-ENABLE_EPOCHS.hover.desc": "Menambahkan cerita 7 bab milik Alkemis ke Linimasa, membuka kartu, pusaka, dan ramuan seiring kemajuanmu. Matikan untuk menyembunyikannya dari Linimasa dan membuat semua konten Alkemis langsung tersedia; menyalakannya kembali memulihkan kemajuanmu. Selalu aktif di multi pemain.",
   "ALCHEMIST-ENABLE_EPOCHS.title": "Aktifkan Zaman Linimasa",
+  "ALCHEMIST-GAME_UPDATED.body": "Slay the Spire 2 telah diperbarui ke [gold]{gameVersion}[/gold], dan versi The Alchemist ini dibuat untuk versi sebelumnya. Beberapa hal tidak akan berfungsi dengan benar sampai The Alchemist diperbarui.\n\nKamu tidak perlu mengganti item Workshop. Pembaruan akan tiba di item ini.",
+  "ALCHEMIST-GAME_UPDATED.header": "The Alchemist: Game Diperbarui",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.hover.desc": "Menawarkan 9 kartu Alkemis yang dibuat untuk The Hero Expansion meskipun mod tersebut tidak terpasang. Kartu event The Broken Blade dan Mysterious Flashlight tetap terkunci karena tidak dapat diakses tanpa mod tersebut. Di multi pemain, kartu ini hanya muncul jika setiap pemain memasang mod tersebut.",
   "ALCHEMIST-HERO_CARDS_WITHOUT_EXPANSION.title": "Kartu Hero Expansion Tanpa Mod",
   "ALCHEMIST-KEEP_POOLS_SEPARATE.hover.desc": "Menjaga kartu Alkemis tetap keluar dari perjalanan tanpa pemain Alkemis, sehingga kartu itu tidak bisa muncul di jarahan lintas kelas karakter lain (misalnya Kaledoskop). Selalu aktif di multi pemain.",
