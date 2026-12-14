@@ -43,7 +43,7 @@
   "ALCHEMIST-QUICKSILVER_POWER.smartDescription": "在你的回合开始时，获得{Amount:energyIcons()}。",
   "ALCHEMIST-QUICKSILVER_POWER.title": "流动银液",
   "ALCHEMIST-REFINE_POWER.description": "每当一张[gold]药剂[/gold]加入你的[gold]手牌[/gold]时，[gold]升级[/gold]它。如果已经[gold]升级[/gold]过，则它获得[blue]{Amount}[/blue]层[gold]重放[/gold]。",
-  "ALCHEMIST-REFINE_POWER.smartDescription": "每当一张[gold]药剂[/gold]加入你的[gold]手牌[/gold]时，[gold]升级[/gold]它。如果已经[gold]升级[/gold]过，则它获得[blue]{Amount}[/blue]层[gold]重放[/gold]。",
+  "ALCHEMIST-REFINE_POWER.smartDescription": "每当一张[gold]药剂[/gold]加入你的[gold]手牌[/gold]时，[gold]升级[/gold]它{ExtraReplay:cond:>0?并使其获得[blue]{ExtraReplay}[/blue]层[gold]重放[/gold]|}。如果已经[gold]升级[/gold]过，则它{ExtraReplay:cond:>0?改为|}获得[blue]{Amount}[/blue]层[gold]重放[/gold]。",
   "ALCHEMIST-REFINE_POWER.title": "精炼",
   "ALCHEMIST-RERUN_POWER.description": "本回合，你打出的下[blue]{Amount}[/blue]张牌会额外打出一次。",
   "ALCHEMIST-RERUN_POWER.smartDescription": "本回合，你打出的下[blue]{Amount}[/blue]张牌会额外打出一次。",

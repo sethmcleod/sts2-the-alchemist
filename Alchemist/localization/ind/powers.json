@@ -43,7 +43,7 @@
   "ALCHEMIST-QUICKSILVER_POWER.smartDescription": "Pada awal giliranmu, dapatkan {Amount:energyIcons()}.",
   "ALCHEMIST-QUICKSILVER_POWER.title": "Perak Cair",
   "ALCHEMIST-REFINE_POWER.description": "Setiap kali kamu menambahkan sebuah [gold]Campuran[/gold] ke [gold]Tangan[/gold]mu, [gold]Tingkatkan[/gold] itu. Jika sudah [gold]Ditingkatkan[/gold], kartu itu mendapat [gold]Ulangi[/gold] [blue]{Amount}[/blue].",
-  "ALCHEMIST-REFINE_POWER.smartDescription": "Setiap kali kamu menambahkan sebuah [gold]Campuran[/gold] ke [gold]Tangan[/gold]mu, [gold]Tingkatkan[/gold] itu. Jika sudah [gold]Ditingkatkan[/gold], kartu itu mendapat [gold]Ulangi[/gold] [blue]{Amount}[/blue].",
+  "ALCHEMIST-REFINE_POWER.smartDescription": "Setiap kali kamu menambahkan sebuah [gold]Campuran[/gold] ke [gold]Tangan[/gold]mu, [gold]Tingkatkan[/gold] itu{ExtraReplay:cond:>0? dan kartu itu mendapat [gold]Ulangi[/gold] [blue]{ExtraReplay}[/blue]|}. Jika sudah [gold]Ditingkatkan[/gold], kartu itu mendapat [gold]Ulangi[/gold] [blue]{Amount}[/blue]{ExtraReplay:cond:>0? sebagai gantinya|}.",
   "ALCHEMIST-REFINE_POWER.title": "Murnikan",
   "ALCHEMIST-RERUN_POWER.description": "Giliran ini, {Amount:choose(1):kartu|[blue]{}[/blue] kartu} selanjutnya yang kamu mainkan dimainkan sekali lagi.",
   "ALCHEMIST-RERUN_POWER.smartDescription": "Giliran ini, {Amount:choose(1):kartu|[blue]{}[/blue] kartu} selanjutnya yang kamu mainkan dimainkan sekali lagi.",

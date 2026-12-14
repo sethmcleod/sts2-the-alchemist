@@ -43,7 +43,7 @@
   "ALCHEMIST-QUICKSILVER_POWER.smartDescription": "Na początku tury zyskaj {Amount:energyIcons()}.",
   "ALCHEMIST-QUICKSILVER_POWER.title": "Żywe srebro",
   "ALCHEMIST-REFINE_POWER.description": "Kiedykolwiek dodasz [gold]Mieszankę[/gold] do [gold]ręki[/gold], [gold]Ulepsz[/gold] ją. Jeżeli jest już [gold]Ulepszona[/gold], otrzymuje [blue]{Amount}[/blue] [gold]Powtórki[/gold].",
-  "ALCHEMIST-REFINE_POWER.smartDescription": "Kiedykolwiek dodasz [gold]Mieszankę[/gold] do [gold]ręki[/gold], [gold]Ulepsz[/gold] ją. Jeżeli jest już [gold]Ulepszona[/gold], otrzymuje [blue]{Amount}[/blue] [gold]Powtórki[/gold].",
+  "ALCHEMIST-REFINE_POWER.smartDescription": "Kiedykolwiek dodasz [gold]Mieszankę[/gold] do [gold]ręki[/gold], [gold]Ulepsz[/gold] ją{ExtraReplay:cond:>0?, a ona otrzymuje [blue]{ExtraReplay}[/blue] [gold]Powtórki[/gold]|}. Jeżeli jest już [gold]Ulepszona[/gold], otrzymuje{ExtraReplay:cond:>0? zamiast tego|} [blue]{Amount}[/blue] [gold]Powtórki[/gold].",
   "ALCHEMIST-REFINE_POWER.title": "Rafinacja",
   "ALCHEMIST-RERUN_POWER.description": "W tej turze {Amount:plural:następna karta jest zagrywana|następne [blue]{}[/blue] karty są zagrywane|następnych [blue]{}[/blue] kart jest zagrywanych} dwukrotnie.",
   "ALCHEMIST-RERUN_POWER.smartDescription": "W tej turze {Amount:plural:następna karta jest zagrywana|następne [blue]{}[/blue] karty są zagrywane|następnych [blue]{}[/blue] kart jest zagrywanych} dwukrotnie.",
