@@ -5,6 +5,8 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [0.16.11] - 2026-12-16
+
 ### Added
 
 - Added final art for Bitter Draught, Equivalent Exchange, and Gulp
