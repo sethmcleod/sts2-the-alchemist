@@ -43,7 +43,7 @@
   "ALCHEMIST-QUICKSILVER_POWER.smartDescription": "All'inizio del tuo turno, ottieni {Amount:energyIcons()}.",
   "ALCHEMIST-QUICKSILVER_POWER.title": "Argento vivo",
   "ALCHEMIST-REFINE_POWER.description": "Ogni volta che aggiungi una [gold]Miscela[/gold] alla tua [gold]mano[/gold], [gold]potenziala[/gold]. Se è già [gold]potenziata[/gold], ottiene [blue]{Amount}[/blue] di [gold]Riattivazione[/gold].",
-  "ALCHEMIST-REFINE_POWER.smartDescription": "Ogni volta che aggiungi una [gold]Miscela[/gold] alla tua [gold]mano[/gold], [gold]potenziala[/gold]. Se è già [gold]potenziata[/gold], ottiene [blue]{Amount}[/blue] di [gold]Riattivazione[/gold].",
+  "ALCHEMIST-REFINE_POWER.smartDescription": "Ogni volta che aggiungi una [gold]Miscela[/gold] alla tua [gold]mano[/gold], [gold]potenziala[/gold]{ExtraReplay:cond:>0? e ottiene [blue]{ExtraReplay}[/blue] di [gold]Riattivazione[/gold]|}. Se è già [gold]potenziata[/gold], ottiene{ExtraReplay:cond:>0? invece|} [blue]{Amount}[/blue] di [gold]Riattivazione[/gold].",
   "ALCHEMIST-REFINE_POWER.title": "Raffinazione",
   "ALCHEMIST-RERUN_POWER.description": "In questo turno, {Amount:plural:la tua prossima carta viene giocata|le tue prossime [blue]{}[/blue] carte vengono giocate} una volta in più.",
   "ALCHEMIST-RERUN_POWER.smartDescription": "In questo turno, {Amount:plural:la tua prossima carta viene giocata|le tue prossime [blue]{}[/blue] carte vengono giocate} una volta in più.",

@@ -43,7 +43,7 @@
   "ALCHEMIST-QUICKSILVER_POWER.smartDescription": "在你的回合開始時，獲得 {Amount:energyIcons()}。",
   "ALCHEMIST-QUICKSILVER_POWER.title": "液態白銀",
   "ALCHEMIST-REFINE_POWER.description": "每當一張[gold]藥劑[/gold]加入你的[gold]手牌[/gold]時，[gold]升級[/gold]它。若[gold]已升級[/gold]，則它獲得[gold]重演[/gold] [blue]{Amount}[/blue]。",
-  "ALCHEMIST-REFINE_POWER.smartDescription": "每當一張[gold]藥劑[/gold]加入你的[gold]手牌[/gold]時，[gold]升級[/gold]它。若[gold]已升級[/gold]，則它獲得[gold]重演[/gold] [blue]{Amount}[/blue]。",
+  "ALCHEMIST-REFINE_POWER.smartDescription": "每當一張[gold]藥劑[/gold]加入你的[gold]手牌[/gold]時，[gold]升級[/gold]它{ExtraReplay:cond:>0?並使其獲得[gold]重演[/gold] [blue]{ExtraReplay}[/blue]|}。若[gold]已升級[/gold]，則它{ExtraReplay:cond:>0?改為|}獲得[gold]重演[/gold] [blue]{Amount}[/blue]。",
   "ALCHEMIST-REFINE_POWER.title": "精煉",
   "ALCHEMIST-RERUN_POWER.description": "本回合，你打出的下 [blue]{Amount}[/blue] 張牌會額外打出一次。",
   "ALCHEMIST-RERUN_POWER.smartDescription": "本回合，你打出的下 [blue]{Amount}[/blue] 張牌會額外打出一次。",

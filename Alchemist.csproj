@@ -13,7 +13,6 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <!-- The mod builds as MSIL against a platform-specific sts2.dll -->
         <NoWarn>$(NoWarn);MSB3270</NoWarn>
     </PropertyGroup>
 
@@ -33,7 +32,7 @@
         </Reference>
         <Reference Include="sts2">
             <HintPath>$(Sts2DataDir)/sts2.dll</HintPath>
-            <Private>false</Private>
+            <Private>true</Private>
         </Reference>
         <Reference Include="Steamworks.NET">
             <HintPath>$(Sts2DataDir)/Steamworks.NET.dll</HintPath>
@@ -48,6 +47,7 @@
     <ItemGroup>
         <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.8" PrivateAssets="All"/>
         <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="All"/>
+        <PackageReference Include="Mono.Cecil" Version="0.11.6" PrivateAssets="All" ExcludeAssets="All" GeneratePathProperty="true"/>
         <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="0.1.9" />
         <AdditionalFiles Include="Alchemist/localization/**/*.json"/>
         <PackageReference Update="GodotSharp" Version="4.7.0" />
@@ -118,6 +118,42 @@
         <Message Condition="'$(OldContent)' != '$(NewContent)'"
                  Text="Updated BaseLib dependency version in mod manifest json to version $(BaseLibVersion)"
                  Importance="high"/>
+    </Target>
+
+    <UsingTask TaskName="WriteAnyCpuAssembly" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+        <ParameterGroup>
+            <Source ParameterType="System.String" Required="true"/>
+            <Destination ParameterType="System.String" Required="true"/>
+        </ParameterGroup>
+        <Task>
+            <Reference Include="$(PkgMono_Cecil)/lib/netstandard2.0/Mono.Cecil.dll"/>
+            <Using Namespace="Mono.Cecil"/>
+            <Code Type="Fragment" Language="cs"><![CDATA[
+var resolver = new DefaultAssemblyResolver();
+resolver.AddSearchDirectory(System.IO.Path.GetDirectoryName(Source));
+using (var module = ModuleDefinition.ReadModule(Source, new ReaderParameters { AssemblyResolver = resolver }))
+{
+    module.Architecture = TargetArchitecture.I386;
+    module.Attributes = ModuleAttributes.ILOnly;
+    System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(Destination));
+    module.Write(Destination);
+}
+]]></Code>
+        </Task>
+    </UsingTask>
+
+    <PropertyGroup>
+        <Sts2AnyCpuPath>$(IntermediateOutputPath)sts2-anycpu/sts2.dll</Sts2AnyCpuPath>
+    </PropertyGroup>
+
+    <Target Name="WriteGodotLoadableSts2" AfterTargets="CopyFilesToOutputDirectory"
+            Condition="Exists('$(Sts2DataDir)/sts2.dll') And '$(PkgMono_Cecil)' != ''"
+            Inputs="$(Sts2DataDir)/sts2.dll" Outputs="$(Sts2AnyCpuPath)">
+        <WriteAnyCpuAssembly Source="$(Sts2DataDir)/sts2.dll" Destination="$(Sts2AnyCpuPath)"/>
+    </Target>
+
+    <Target Name="CopyGodotLoadableSts2" AfterTargets="WriteGodotLoadableSts2" Condition="Exists('$(Sts2AnyCpuPath)')">
+        <Copy SourceFiles="$(Sts2AnyCpuPath)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true"/>
     </Target>
 
     <Target Name="CopyToModsFolderOnBuild" AfterTargets="PostBuildEvent">

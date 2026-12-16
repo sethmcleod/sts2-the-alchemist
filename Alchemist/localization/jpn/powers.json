@@ -43,7 +43,7 @@
   "ALCHEMIST-QUICKSILVER_POWER.smartDescription": "ターン開始時、{Amount:energyIcons()}を得る。",
   "ALCHEMIST-QUICKSILVER_POWER.title": "液体シルバー",
   "ALCHEMIST-REFINE_POWER.description": "[gold]霊薬[/gold]を[gold]手札[/gold]に加えるたび、それを[gold]アップグレード[/gold]する。すでに[gold]アップグレード[/gold]されている場合、[gold]リプレイ[/gold][blue]{Amount}[/blue]を得る。",
-  "ALCHEMIST-REFINE_POWER.smartDescription": "[gold]霊薬[/gold]を[gold]手札[/gold]に加えるたび、それを[gold]アップグレード[/gold]する。すでに[gold]アップグレード[/gold]されている場合、[gold]リプレイ[/gold][blue]{Amount}[/blue]を得る。",
+  "ALCHEMIST-REFINE_POWER.smartDescription": "[gold]霊薬[/gold]を[gold]手札[/gold]に加えるたび、それを[gold]アップグレード[/gold]{ExtraReplay:cond:>0?し、[gold]リプレイ[/gold][blue]{ExtraReplay}[/blue]を得る|する}。すでに[gold]アップグレード[/gold]されている場合、{ExtraReplay:cond:>0?代わりに|}[gold]リプレイ[/gold][blue]{Amount}[/blue]を得る。",
   "ALCHEMIST-REFINE_POWER.title": "精製",
   "ALCHEMIST-RERUN_POWER.description": "このターン、次にプレイする[blue]{Amount}[/blue]枚のカードを追加でもう1回プレイする。",
   "ALCHEMIST-RERUN_POWER.smartDescription": "このターン、次にプレイする[blue]{Amount}[/blue]枚のカードを追加でもう1回プレイする。",

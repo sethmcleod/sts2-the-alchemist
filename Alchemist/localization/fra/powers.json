@@ -43,7 +43,7 @@
   "ALCHEMIST-QUICKSILVER_POWER.smartDescription": "Au début de votre tour, gagnez {Amount:energyIcons()}.",
   "ALCHEMIST-QUICKSILVER_POWER.title": "Vif-argent",
   "ALCHEMIST-REFINE_POWER.description": "Lorsque vous ajoutez une [gold]Concoction[/gold] à votre [gold]Main[/gold], [gold]Améliorez[/gold]-la. Si elle est déjà [gold]Améliorée[/gold], elle gagne [gold]Écho[/gold] [blue]{Amount}[/blue].",
-  "ALCHEMIST-REFINE_POWER.smartDescription": "Lorsque vous ajoutez une [gold]Concoction[/gold] à votre [gold]Main[/gold], [gold]Améliorez[/gold]-la. Si elle est déjà [gold]Améliorée[/gold], elle gagne [gold]Écho[/gold] [blue]{Amount}[/blue].",
+  "ALCHEMIST-REFINE_POWER.smartDescription": "Lorsque vous ajoutez une [gold]Concoction[/gold] à votre [gold]Main[/gold], [gold]Améliorez[/gold]-la{ExtraReplay:cond:>0? et elle gagne [gold]Écho[/gold] [blue]{ExtraReplay}[/blue]|}. Si elle est déjà [gold]Améliorée[/gold], elle gagne [gold]Écho[/gold] [blue]{Amount}[/blue]{ExtraReplay:cond:>0? à la place|}.",
   "ALCHEMIST-REFINE_POWER.title": "Raffinage",
   "ALCHEMIST-RERUN_POWER.description": "Ce tour-ci, {Amount:plural:votre prochaine carte est jouée|vos [blue]{}[/blue] prochaines cartes sont jouées} une fois de plus.",
   "ALCHEMIST-RERUN_POWER.smartDescription": "Ce tour-ci, {Amount:plural:votre prochaine carte est jouée|vos [blue]{}[/blue] prochaines cartes sont jouées} une fois de plus.",

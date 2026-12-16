@@ -43,7 +43,7 @@
   "ALCHEMIST-QUICKSILVER_POWER.smartDescription": "Erhalte zu Beginn deines Zuges {Amount:energyIcons()}.",
   "ALCHEMIST-QUICKSILVER_POWER.title": "Quecksilber",
   "ALCHEMIST-REFINE_POWER.description": "Immer wenn du eine [gold]Essenz[/gold] auf deine [gold]Hand[/gold] nimmst, [gold]Verbessere[/gold] sie. Falls sie schon [gold]Verbessert[/gold] ist, bekommt sie [gold]Erneut Spielen[/gold] [blue]{Amount}[/blue].",
-  "ALCHEMIST-REFINE_POWER.smartDescription": "Immer wenn du eine [gold]Essenz[/gold] auf deine [gold]Hand[/gold] nimmst, [gold]Verbessere[/gold] sie. Falls sie schon [gold]Verbessert[/gold] ist, bekommt sie [gold]Erneut Spielen[/gold] [blue]{Amount}[/blue].",
+  "ALCHEMIST-REFINE_POWER.smartDescription": "Immer wenn du eine [gold]Essenz[/gold] auf deine [gold]Hand[/gold] nimmst, [gold]Verbessere[/gold] sie{ExtraReplay:cond:>0? und sie bekommt [gold]Erneut Spielen[/gold] [blue]{ExtraReplay}[/blue]|}. Falls sie schon [gold]Verbessert[/gold] ist, bekommt sie{ExtraReplay:cond:>0? stattdessen|} [gold]Erneut Spielen[/gold] [blue]{Amount}[/blue].",
   "ALCHEMIST-REFINE_POWER.title": "Raffinieren",
   "ALCHEMIST-RERUN_POWER.description": "In diesem Zug {Amount:plural:wird deine nächste Karte|werden deine nächsten [blue]{}[/blue] Karten} ein weiteres Mal gespielt.",
   "ALCHEMIST-RERUN_POWER.smartDescription": "In diesem Zug {Amount:plural:wird deine nächste Karte|werden deine nächsten [blue]{}[/blue] Karten} ein weiteres Mal gespielt.",

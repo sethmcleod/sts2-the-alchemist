@@ -5,6 +5,16 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [0.16.11] - 2026-12-16
+
+### Added
+
+- Added final art for Bitter Draught, Equivalent Exchange, and Gulp
+
+### Changed
+
+- Buffed Refine power: with more than one Refine, the first Upgrades a new Mix and each other one gives it Replay 1
+
 ## [0.16.10] - 2026-12-11
 
 ### Fixed

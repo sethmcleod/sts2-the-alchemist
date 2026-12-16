@@ -43,7 +43,7 @@
   "ALCHEMIST-QUICKSILVER_POWER.smartDescription": "No início do seu turno, receba {Amount:energyIcons()}.",
   "ALCHEMIST-QUICKSILVER_POWER.title": "Azougue",
   "ALCHEMIST-REFINE_POWER.description": "Sempre que uma [gold]Mistura[/gold] for adicionada na sua [gold]Mão[/gold], [gold]Aprimore[/gold]-a. Se já estiver [gold]Aprimorada[/gold], ela recebe [gold]Repetir[/gold] [blue]{Amount}[/blue].",
-  "ALCHEMIST-REFINE_POWER.smartDescription": "Sempre que uma [gold]Mistura[/gold] for adicionada na sua [gold]Mão[/gold], [gold]Aprimore[/gold]-a. Se já estiver [gold]Aprimorada[/gold], ela recebe [gold]Repetir[/gold] [blue]{Amount}[/blue].",
+  "ALCHEMIST-REFINE_POWER.smartDescription": "Sempre que uma [gold]Mistura[/gold] for adicionada na sua [gold]Mão[/gold], [gold]Aprimore[/gold]-a{ExtraReplay:cond:>0? e ela recebe [gold]Repetir[/gold] [blue]{ExtraReplay}[/blue]|}. Se já estiver [gold]Aprimorada[/gold], ela recebe [gold]Repetir[/gold] [blue]{Amount}[/blue]{ExtraReplay:cond:>0? em vez disso|}.",
   "ALCHEMIST-REFINE_POWER.title": "Refinar",
   "ALCHEMIST-RERUN_POWER.description": "Neste turno, {Amount:plural:sua próxima carta será jogada|suas próximas [blue]{}[/blue] cartas serão jogadas} uma vez adicional.",
   "ALCHEMIST-RERUN_POWER.smartDescription": "Neste turno, {Amount:plural:sua próxima carta será jogada|suas próximas [blue]{}[/blue] cartas serão jogadas} uma vez adicional.",

@@ -43,7 +43,7 @@
   "ALCHEMIST-QUICKSILVER_POWER.smartDescription": "В начале вашего хода дает {Amount:energyIcons()}.",
   "ALCHEMIST-QUICKSILVER_POWER.title": "Живое серебро",
   "ALCHEMIST-REFINE_POWER.description": "Когда [gold]смесь[/gold] добавляется в вашу [gold]руку[/gold], [gold]улучшает[/gold] ее. Если она уже [gold]улучшена[/gold], она получает [gold]повтор[/gold] [blue]{Amount}[/blue].",
-  "ALCHEMIST-REFINE_POWER.smartDescription": "Когда [gold]смесь[/gold] добавляется в вашу [gold]руку[/gold], [gold]улучшает[/gold] ее. Если она уже [gold]улучшена[/gold], она получает [gold]повтор[/gold] [blue]{Amount}[/blue].",
+  "ALCHEMIST-REFINE_POWER.smartDescription": "Когда [gold]смесь[/gold] добавляется в вашу [gold]руку[/gold], [gold]улучшает[/gold] ее{ExtraReplay:cond:>0? и она получает [gold]повтор[/gold] [blue]{ExtraReplay}[/blue]|}. Если она уже [gold]улучшена[/gold], она{ExtraReplay:cond:>0? вместо этого|} получает [gold]повтор[/gold] [blue]{Amount}[/blue].",
   "ALCHEMIST-REFINE_POWER.title": "Очистка",
   "ALCHEMIST-RERUN_POWER.description": "В этом ходу {Amount:plural(ru):следующая карта разыгрывается|[blue]{}[/blue] следующие карты разыгрываются|[blue]{}[/blue] следующих карт разыгрываются} дополнительный раз.",
   "ALCHEMIST-RERUN_POWER.smartDescription": "В этом ходу {Amount:plural(ru):следующая карта разыгрывается|[blue]{}[/blue] следующие карты разыгрываются|[blue]{}[/blue] следующих карт разыгрываются} дополнительный раз.",
