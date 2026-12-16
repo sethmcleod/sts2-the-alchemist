@@ -7,7 +7,7 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ### Added
 
-- Added final art for Bitter Draught and Equivalent Exchange
+- Added final art for Bitter Draught, Equivalent Exchange, and Gulp
 
 ### Changed
 
