@@ -9,11 +9,10 @@ namespace Alchemist.AlchemistCode.Cards.Uncommon;
 [CardTheme(CardTheme.Mix)]
 public class Restock : AlchemistCard
 {
-    public Restock() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+    public Restock() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
-        WithCostUpgradeBy(-1);
-        WithNumberedPower<RestockPower>(1, 0);
-        WithTips(_ => Mixing.MixRefTips());
+        WithNumberedPower<RestockPower>(2, 1);
+        WithTips(_ => Mixing.MixTips(upgraded: true));
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

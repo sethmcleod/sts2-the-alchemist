@@ -29,6 +29,12 @@ THEME_MIN_CARDS = 3
 
 EXPANSION_TAGS = {"Hero", "Reshuffled Spire", "Ancients Awakened"}
 
+LAST_MAIN_POOL_VERSION = {
+    "ALCHEMIST-COUP_DE_GRACE": "v0.15.10",
+    "ALCHEMIST-STEEP": "v0.16.11",
+    "ALCHEMIST-WAITING_GAME": "v0.14.25",
+}
+
 MODES = ["standard", "dread", "blitz"]
 
 CUSTOM_SAFE_SCHEMA = 5
@@ -267,7 +273,10 @@ def card_pool(run: dict, extra: dict, epochs: int) -> str:
 
 def uses_expansion(run: dict, extra: dict, expansion_cards: set[str]) -> bool:
     deck = (run.get("data") or {}).get("deck") or []
-    return any(card in expansion_cards for card in deck) or any((extra.get("expansions") or {}).values())
+    version = version_key(run["mod_version"])
+    added = {card for card in expansion_cards
+             if card not in LAST_MAIN_POOL_VERSION or version > version_key(LAST_MAIN_POOL_VERSION[card])}
+    return any(card in added for card in deck) or any((extra.get("expansions") or {}).values())
 
 
 def group_of(run: dict, extra: dict, epochs: int, expansion_cards: set[str]) -> tuple:

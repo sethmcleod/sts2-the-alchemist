@@ -5,10 +5,10 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Powers;
 
-namespace Alchemist.AlchemistCode.Cards.ReshuffledSpire;
+namespace Alchemist.AlchemistCode.Cards.Rare;
 
 [CardTheme(CardTheme.Antitoxin, CardTheme.Poison)]
-public class WarningColors : AlchemistReshuffledCard
+public class WarningColors : AlchemistCard
 {
     public WarningColors() : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
     {

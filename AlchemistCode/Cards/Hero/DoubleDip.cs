@@ -22,7 +22,7 @@ public class DoubleDip : AlchemistHeroCard
 
     public DoubleDip() : base(2, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
     {
-        WithPower<PoisonPower>(4, 1);
+        WithPower<PoisonPower>(4, 2);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

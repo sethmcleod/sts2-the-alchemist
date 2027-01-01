@@ -1,4 +1,5 @@
 using Alchemist.AlchemistCode.Powers;
+using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -11,7 +12,8 @@ public class Brine : AlchemistCard
 {
     public Brine() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.AllEnemies)
     {
-        WithVar("antitoxin", 4, 2);
+        WithBlock(6, 3);
+        WithVar("antitoxin", 4, 0);
         WithPower<WeakPower>(2, 0);
         WithTip(typeof(AntitoxinPower));
     }
@@ -19,6 +21,7 @@ public class Brine : AlchemistCard
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         if (CombatState is not { } combat) return;
+        await CommonActions.CardBlock(this, play);
         await PowerCmd.Apply<AntitoxinPower>(choiceContext, Owner.Creature, DynamicVars["antitoxin"].IntValue,
             Owner.Creature, this);
         await PowerCmd.Apply<WeakPower>(choiceContext, combat.HittableEnemies,
