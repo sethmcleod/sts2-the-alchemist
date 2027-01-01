@@ -143,7 +143,7 @@
   "ALCHEMIST-NUMB.title": "Numb",
   "ALCHEMIST-ONE_FOR_LATER.description": "Whenever you add a [gold]Mix[/gold] into your [gold]Hand[/gold], add a copy of it into your [gold]Draw Pile[/gold].",
   "ALCHEMIST-ONE_FOR_LATER.title": "One for Later",
-  "ALCHEMIST-OSMOSIS.description": "At the start of your turn, gain {Amount:diff()} [gold]Antitoxin[/gold].",
+  "ALCHEMIST-OSMOSIS.description": "At the start of your turn, gain {Amount:diff()} [gold]Antitoxin[/gold]. If you have 10 or more [gold]Antitoxin[/gold], draw 1 additional card.",
   "ALCHEMIST-OSMOSIS.title": "Osmosis",
   "ALCHEMIST-OVERBREW.description": "Choose a basic {IfUpgraded:show:[gold]Mix+[/gold]|[gold]Mix[/gold]}.\nAdd X+{Extra} copies of it into your [gold]Hand[/gold].",
   "ALCHEMIST-OVERBREW.title": "Overbrew",

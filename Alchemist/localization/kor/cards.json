@@ -143,7 +143,7 @@
   "ALCHEMIST-NUMB.title": "저림",
   "ALCHEMIST-ONE_FOR_LATER.description": "[gold]영액[/gold]을 [gold]손[/gold]에 추가할 때마다, 그 카드의 복사본을 1장 [gold]뽑을 카드 더미[/gold]에 추가합니다.",
   "ALCHEMIST-ONE_FOR_LATER.title": "쟁여 두기",
-  "ALCHEMIST-OSMOSIS.description": "내 턴 시작 시, [gold]항독소[/gold]를 {Amount:diff()} 얻습니다.",
+  "ALCHEMIST-OSMOSIS.description": "내 턴 시작 시, [gold]항독소[/gold]를 {Amount:diff()} 얻습니다. [gold]항독소[/gold]가 10 이상 있다면 카드를 1장 추가로 뽑습니다.",
   "ALCHEMIST-OSMOSIS.title": "삼투",
   "ALCHEMIST-OVERBREW.description": "기본 {IfUpgraded:show:[gold]영액+[/gold]|[gold]영액[/gold]}을 선택합니다.\n그 복사본을 X+{Extra}장 [gold]손[/gold]으로 가져옵니다.",
   "ALCHEMIST-OVERBREW.title": "과잉 양조",

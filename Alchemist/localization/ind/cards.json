@@ -143,7 +143,7 @@
   "ALCHEMIST-NUMB.title": "Kebas",
   "ALCHEMIST-ONE_FOR_LATER.description": "Setiap kali kamu menambahkan sebuah [gold]Campuran[/gold] ke [gold]Tangan[/gold]mu, tambahkan salinannya ke [gold]Tumpukan Ambil[/gold] kamu.",
   "ALCHEMIST-ONE_FOR_LATER.title": "Sisakan Satu",
-  "ALCHEMIST-OSMOSIS.description": "Pada awal giliranmu, dapatkan {Amount:diff()} [gold]Antitoksin[/gold].",
+  "ALCHEMIST-OSMOSIS.description": "Pada awal giliranmu, dapatkan {Amount:diff()} [gold]Antitoksin[/gold]. Jika kamu punya 10 [gold]Antitoksin[/gold] atau lebih, ambil 1 kartu tambahan.",
   "ALCHEMIST-OSMOSIS.title": "Osmosis",
   "ALCHEMIST-OVERBREW.description": "Pilih sebuah {IfUpgraded:show:[gold]Campuran+[/gold]|[gold]Campuran[/gold]} dasar.\nTambahkan X+{Extra} salinannya ke [gold]Tangan[/gold]mu.",
   "ALCHEMIST-OVERBREW.title": "Racik Berlebih",

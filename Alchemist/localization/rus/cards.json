@@ -143,7 +143,7 @@
   "ALCHEMIST-NUMB.title": "Онемение",
   "ALCHEMIST-ONE_FOR_LATER.description": "Когда [gold]смесь[/gold] добавляется в вашу [gold]руку[/gold], добавляет ее копию в вашу [gold]стопку добора[/gold].",
   "ALCHEMIST-ONE_FOR_LATER.title": "На потом",
-  "ALCHEMIST-OSMOSIS.description": "В начале вашего хода дает {Amount:diff()} [gold]антитоксина[/gold].",
+  "ALCHEMIST-OSMOSIS.description": "В начале вашего хода дает {Amount:diff()} [gold]антитоксина[/gold]. Если у вас не менее 10 [gold]антитоксина[/gold], вы добираете еще 1 карту.",
   "ALCHEMIST-OSMOSIS.title": "Осмос",
   "ALCHEMIST-OVERBREW.description": "Выберите базовую {IfUpgraded:show:[gold]смесь+[/gold]|[gold]смесь[/gold]}.\nДобавляет X+{Extra} ее копий в [gold]руку[/gold].",
   "ALCHEMIST-OVERBREW.title": "Переварка",

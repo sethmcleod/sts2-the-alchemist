@@ -143,7 +143,7 @@
   "ALCHEMIST-NUMB.title": "Betäuben",
   "ALCHEMIST-ONE_FOR_LATER.description": "Immer wenn du eine [gold]Essenz[/gold] auf deine [gold]Hand[/gold] nimmst, erhalte eine Kopie davon in deinen [gold]Nachziehstapel[/gold].",
   "ALCHEMIST-ONE_FOR_LATER.title": "Auf Vorrat",
-  "ALCHEMIST-OSMOSIS.description": "Erhalte zu Beginn deines Zuges {Amount:diff()} [gold]Antitoxin[/gold].",
+  "ALCHEMIST-OSMOSIS.description": "Erhalte zu Beginn deines Zuges {Amount:diff()} [gold]Antitoxin[/gold]. Falls du 10 oder mehr [gold]Antitoxin[/gold] hast, ziehe 1 zusätzliche Karte.",
   "ALCHEMIST-OSMOSIS.title": "Osmose",
   "ALCHEMIST-OVERBREW.description": "Wähle eine einfache {IfUpgraded:show:[gold]Essenz+[/gold]|[gold]Essenz[/gold]}.\nErhalte X+{Extra} Kopien davon auf deine [gold]Hand[/gold].",
   "ALCHEMIST-OVERBREW.title": "Überbrauen",

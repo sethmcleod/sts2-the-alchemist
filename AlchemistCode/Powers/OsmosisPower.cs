@@ -9,6 +9,8 @@ namespace Alchemist.AlchemistCode.Powers;
 
 public class OsmosisPower : AlchemistPower
 {
+    private const int DrawThreshold = 10;
+
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
@@ -20,5 +22,7 @@ public class OsmosisPower : AlchemistPower
         if (player != Owner.Player) return;
         Flash();
         await AntitoxinPower.GrantFrom(this, choiceContext, Owner, Amount, Owner);
+        if (Owner.GetPowerAmount<AntitoxinPower>() >= DrawThreshold)
+            await CardPileCmd.Draw(choiceContext, 1, player);
     }
 }

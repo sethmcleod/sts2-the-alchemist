@@ -143,7 +143,7 @@
   "ALCHEMIST-NUMB.title": "Uyuştur",
   "ALCHEMIST-ONE_FOR_LATER.description": "[gold]El[/gold]'ine bir [gold]Karışım[/gold] eklendiğinde onun bir kopyasını [gold]Çekme Deste[/gold]'ne ekle.",
   "ALCHEMIST-ONE_FOR_LATER.title": "Bir Tane de Sonraya",
-  "ALCHEMIST-OSMOSIS.description": "Turunun başında {Amount:diff()} [gold]Antitoksin[/gold] elde et.",
+  "ALCHEMIST-OSMOSIS.description": "Turunun başında {Amount:diff()} [gold]Antitoksin[/gold] elde et. 10 veya daha fazla [gold]Antitoksin[/gold]'in varsa fazladan 1 kart çek.",
   "ALCHEMIST-OSMOSIS.title": "Ozmoz",
   "ALCHEMIST-OVERBREW.description": "Temel bir {IfUpgraded:show:[gold]Karışım+[/gold]|[gold]Karışım[/gold]} seç.\nOnun X+{Extra} kopyasını [gold]El[/gold]'ine ekle.",
   "ALCHEMIST-OVERBREW.title": "Fazla Demleme",

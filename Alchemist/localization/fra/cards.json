@@ -143,7 +143,7 @@
   "ALCHEMIST-NUMB.title": "Engourdissement",
   "ALCHEMIST-ONE_FOR_LATER.description": "Lorsque vous ajoutez une [gold]Concoction[/gold] à votre [gold]Main[/gold], ajoutez-en une copie à votre [gold]Pioche[/gold].",
   "ALCHEMIST-ONE_FOR_LATER.title": "Sous le coude",
-  "ALCHEMIST-OSMOSIS.description": "Au début de votre tour, gagnez {Amount:diff()} d'[gold]Antitoxine[/gold].",
+  "ALCHEMIST-OSMOSIS.description": "Au début de votre tour, gagnez {Amount:diff()} d'[gold]Antitoxine[/gold]. Si vous avez 10 d'[gold]Antitoxine[/gold] ou plus, piochez 1 carte supplémentaire.",
   "ALCHEMIST-OSMOSIS.title": "Osmose",
   "ALCHEMIST-OVERBREW.description": "Choisissez une {IfUpgraded:show:[gold]Concoction+[/gold]|[gold]Concoction[/gold]} de base.\nAjoutez X+{Extra} copies de celle-ci à votre [gold]Main[/gold].",
   "ALCHEMIST-OVERBREW.title": "Surbrassage",

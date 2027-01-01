@@ -143,7 +143,7 @@
   "ALCHEMIST-NUMB.title": "痺れ",
   "ALCHEMIST-ONE_FOR_LATER.description": "[gold]霊薬[/gold]を[gold]手札[/gold]に加えるたび、そのコピーを1枚[gold]山札[/gold]に加える。",
   "ALCHEMIST-ONE_FOR_LATER.title": "取り置き",
-  "ALCHEMIST-OSMOSIS.description": "ターン開始時、[gold]抗毒素[/gold]{Amount:diff()}を得る。",
+  "ALCHEMIST-OSMOSIS.description": "ターン開始時、[gold]抗毒素[/gold]{Amount:diff()}を得る。[gold]抗毒素[/gold]が10以上ある場合、追加でカードを1枚引く。",
   "ALCHEMIST-OSMOSIS.title": "浸透",
   "ALCHEMIST-OVERBREW.description": "基本の{IfUpgraded:show:[gold]霊薬+[/gold]|[gold]霊薬[/gold]}を1枚選ぶ。\nそのコピーをX+{Extra}枚[gold]手札[/gold]に加える。",
   "ALCHEMIST-OVERBREW.title": "過調合",

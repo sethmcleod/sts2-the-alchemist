@@ -62,7 +62,7 @@ Needle Point,Rare,Attack,0,Innate. Deal 7(10) damage. Apply 1(2) Weak. Apply 1(2
 Nightcap,Uncommon,Attack,1,Gain 2(4) Antitoxin. Deal damage equal to double your Antitoxin to ALL enemies. Exhaust.
 Numb,Uncommon,Skill,1,Discard all non-Ferment cards in your Hand. Gain 5(6) Block for each card discarded. Exhaust.
 One for Later,"Rare, Reshuffled Spire",Power,2(1),"Whenever you add a Mix into your Hand, add a copy of it into your Draw Pile."
-Osmosis,Uncommon,Power,1,"At the start of your turn, gain 2(3) Antitoxin."
+Osmosis,Uncommon,Power,1,"At the start of your turn, gain 2(3) Antitoxin. If you have 10 or more Antitoxin, draw 1 additional card."
 Overbrew,Uncommon,Skill,X,Choose a basic Mix (Mix+). Add X+1 copies of it into your Hand. Exhaust.
 Overflow,Uncommon,Power,1(0),"Whenever one of your cards Ferments, Upgrade it. If already Upgraded, apply 1 Poison to ALL enemies."
 Panacea,Ancient,Power,1(0),"Whenever your Antitoxin prevents Poison damage, gain that much Block."
@@ -88,7 +88,7 @@ Runoff,Uncommon,Power,2(1),"Whenever you create a card, apply 2 Poison to ALL en
 Secret Sauce,"Common, Hero",Skill,1,Add a random basic Mix (Mix+) into your Hand. Enchant an Attack in your Hand with Laced.
 Slime Coat,Common,Skill,1,Gain 11(14) Block. Gain 2 Poison.
 Smelling Salts,Uncommon,Skill,0,"Gain 1(2) Energy. Next turn, gain 1 Energy. Exhaust."
-Snack Attack,Common,Attack,1,"Deal 10(12) damage. If the enemy has Poison, draw 1(2) cards."
+Snack Attack,Common,Attack,1,"Deal 7(10) damage. If the enemy has Poison, draw 2 cards."
 Sparkling Mix,Token,Skill,0,Ethereal. Gain 1 Energy. Exhaust. (Sparkling Mix+ loses Ethereal)
 Spatter,Uncommon,Skill,1,Discard any number of cards. Apply 3 Poison to ALL enemies. Applies 2(3) additional Poison for each card discarded.
 Spike,Common,Attack,1,Deal 7(11) damage. Add an Acrid Mix into your Hand.

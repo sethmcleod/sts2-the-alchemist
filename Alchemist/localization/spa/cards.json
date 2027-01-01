@@ -143,7 +143,7 @@
   "ALCHEMIST-NUMB.title": "Entumecer",
   "ALCHEMIST-ONE_FOR_LATER.description": "Cuando se añada una [gold]Mezcla[/gold] a tu [gold]Mano[/gold], añade una copia a tu [gold]Pila de robo[/gold].",
   "ALCHEMIST-ONE_FOR_LATER.title": "Una para después",
-  "ALCHEMIST-OSMOSIS.description": "Al comienzo de tu turno, gana {Amount:diff()} de [gold]Antitoxina[/gold].",
+  "ALCHEMIST-OSMOSIS.description": "Al comienzo de tu turno, gana {Amount:diff()} de [gold]Antitoxina[/gold]. Si tienes 10 de [gold]Antitoxina[/gold] o más, roba 1 carta adicional.",
   "ALCHEMIST-OSMOSIS.title": "Ósmosis",
   "ALCHEMIST-OVERBREW.description": "Elige una {IfUpgraded:show:[gold]Mezcla+[/gold]|[gold]Mezcla[/gold]} básica.\nAñade X+{Extra} copias de ella a tu [gold]Mano[/gold].",
   "ALCHEMIST-OVERBREW.title": "Sobreelaborar",

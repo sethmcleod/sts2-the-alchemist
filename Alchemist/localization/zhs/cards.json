@@ -143,7 +143,7 @@
   "ALCHEMIST-NUMB.title": "麻木",
   "ALCHEMIST-ONE_FOR_LATER.description": "每当一张[gold]药剂[/gold]加入你的[gold]手牌[/gold]时，将那张牌的一张复制品加入你的[gold]抽牌堆[/gold]。",
   "ALCHEMIST-ONE_FOR_LATER.title": "留一瓶",
-  "ALCHEMIST-OSMOSIS.description": "在你的回合开始时，获得{Amount:diff()}点[gold]抗毒素[/gold]。",
+  "ALCHEMIST-OSMOSIS.description": "在你的回合开始时，获得{Amount:diff()}点[gold]抗毒素[/gold]。如果你拥有大于等于10点[gold]抗毒素[/gold]，额外抽1张牌。",
   "ALCHEMIST-OSMOSIS.title": "渗透",
   "ALCHEMIST-OVERBREW.description": "选择一种基础{IfUpgraded:show:[gold]药剂+[/gold]|[gold]药剂[/gold]}。\n将它的X+{Extra}张复制品加入你的[gold]手牌[/gold]。",
   "ALCHEMIST-OVERBREW.title": "过酿",

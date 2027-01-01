@@ -143,7 +143,7 @@
   "ALCHEMIST-NUMB.title": "Torpore",
   "ALCHEMIST-ONE_FOR_LATER.description": "Ogni volta che aggiungi una [gold]Miscela[/gold] alla tua [gold]mano[/gold], ne aggiungi una copia al tuo [gold]mazzo di pesca[/gold].",
   "ALCHEMIST-ONE_FOR_LATER.title": "Fare Scorta",
-  "ALCHEMIST-OSMOSIS.description": "All'inizio del tuo turno, ottieni {Amount:diff()} di [gold]Antitossina[/gold].",
+  "ALCHEMIST-OSMOSIS.description": "All'inizio del tuo turno, ottieni {Amount:diff()} di [gold]Antitossina[/gold]. Se hai 10 o più di [gold]Antitossina[/gold], peschi 1 carta extra.",
   "ALCHEMIST-OSMOSIS.title": "Osmosi",
   "ALCHEMIST-OVERBREW.description": "Scegli una {IfUpgraded:show:[gold]Miscela+[/gold]|[gold]Miscela[/gold]} base.\nAggiungi X+{Extra} copie di quella carta alla tua [gold]mano[/gold].",
   "ALCHEMIST-OVERBREW.title": "Sovrapreparazione",

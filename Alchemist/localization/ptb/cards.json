@@ -143,7 +143,7 @@
   "ALCHEMIST-NUMB.title": "Entorpecer",
   "ALCHEMIST-ONE_FOR_LATER.description": "Sempre que uma [gold]Mistura[/gold] for adicionada na sua [gold]Mão[/gold], adicione uma cópia dela na sua [gold]Pilha de Compra[/gold].",
   "ALCHEMIST-ONE_FOR_LATER.title": "Uma para Depois",
-  "ALCHEMIST-OSMOSIS.description": "No início do seu turno, receba {Amount:diff()} de [gold]Antitoxina[/gold].",
+  "ALCHEMIST-OSMOSIS.description": "No início do seu turno, receba {Amount:diff()} de [gold]Antitoxina[/gold]. Se você tiver 10 ou mais de [gold]Antitoxina[/gold], compre 1 carta adicional.",
   "ALCHEMIST-OSMOSIS.title": "Osmose",
   "ALCHEMIST-OVERBREW.description": "Escolha uma {IfUpgraded:show:[gold]Mistura+[/gold]|[gold]Mistura[/gold]} básica.\nAdicione X+{Extra} cópias dela na sua [gold]Mão[/gold].",
   "ALCHEMIST-OVERBREW.title": "Superpreparo",

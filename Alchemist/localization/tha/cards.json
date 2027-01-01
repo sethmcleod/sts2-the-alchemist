@@ -143,7 +143,7 @@
   "ALCHEMIST-NUMB.title": "เหน็บชา",
   "ALCHEMIST-ONE_FOR_LATER.description": "ทุกครั้งที่[gold]ยาผสม[/gold]ถูกเพิ่มเข้า[gold]มือ[/gold] เพิ่มสำเนาของการ์ดนั้น 1 ใบเข้า[gold]กองจั่ว[/gold]",
   "ALCHEMIST-ONE_FOR_LATER.title": "เผื่อไว้ก่อน",
-  "ALCHEMIST-OSMOSIS.description": "ตอนเริ่มต้นเทิร์น ได้รับ {Amount:diff()} [gold]สารต้านพิษ[/gold]",
+  "ALCHEMIST-OSMOSIS.description": "ตอนเริ่มต้นเทิร์น ได้รับ {Amount:diff()} [gold]สารต้านพิษ[/gold] ถ้าคุณมี[gold]สารต้านพิษ[/gold] 10 หน่วยขึ้นไป จั่วการ์ดเพิ่ม 1 ใบ",
   "ALCHEMIST-OSMOSIS.title": "ออสโมซิส",
   "ALCHEMIST-OVERBREW.description": "เลือก{IfUpgraded:show:[gold]ยาผสม+[/gold]|[gold]ยาผสม[/gold]}พื้นฐาน 1 ชนิด\nเพิ่มสำเนาของมัน X+{Extra} ใบใส่[gold]มือ[/gold]",
   "ALCHEMIST-OVERBREW.title": "ปรุงเกิน",
