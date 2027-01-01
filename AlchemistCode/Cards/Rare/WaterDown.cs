@@ -1,4 +1,3 @@
-using System.Linq;
 using Alchemist.AlchemistCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -20,11 +19,11 @@ public class WaterDown : AlchemistCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        if (CombatState == null) return;
-        foreach (var enemy in CombatState.HittableEnemies)
+        if (CombatState is not { } combat) return;
+        await PowerCmd.Apply<WaterDownPower>(choiceContext, combat.HittableEnemies,
+            DynamicVars["StrengthLoss"].IntValue, Owner.Creature, this);
+        foreach (var enemy in combat.HittableEnemies)
         {
-            await PowerCmd.Apply<WaterDownPower>(choiceContext, enemy,
-                DynamicVars["StrengthLoss"].IntValue, Owner.Creature, this);
             PoisonSplash(enemy);
             await PowerCmd.Apply<PoisonPower>(choiceContext, enemy,
                 DynamicVars["Poison"].IntValue, Owner.Creature, this);

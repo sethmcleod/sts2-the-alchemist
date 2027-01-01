@@ -13,6 +13,10 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 - Changed the BaseLib requirement: 3.4.8 -> 3.4.10
 
+### Fixed
+
+- Fixed Water Down card permanently lowering Strength on some enemies when Unsettling Lamp doubled it
+
 ## [0.16.11] - 2026-12-16
 
 ### Added
