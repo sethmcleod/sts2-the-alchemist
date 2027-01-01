@@ -17,8 +17,9 @@ const winNote = (l: Lang, wins: number, runs: number) =>
   l.n(runs, '{n} run, likely {range}', '{n} runs, likely {range}', { range: l.range(wilson(wins, runs)) });
 
 export function cardDetail(l: Lang, runs: Runs, id: string) {
-  const on = runs.select(filters);
   const info = runs.summary.card_info[id];
+  const filters = runs.cardFilters(info);
+  const on = runs.select(filters);
   const row = cardRows(runs, on, filters.min).get(id);
   const mix = mixKind(id, info) ? mixRows(runs, on).get(id) : undefined;
   let stats: Stat[] = [];
@@ -87,7 +88,7 @@ export function cardDetail(l: Lang, runs: Runs, id: string) {
         runs.breakdown(cards, filters, (entry) => entry.card === id, 'held_wins', 'held'),
       )
     : null;
-  return { breakdown, runs: runs.totals(on).runs, stats };
+  return { breakdown, filters, runs: runs.totals(on).runs, stats };
 }
 
 export function relicDetail(l: Lang, runs: Runs, id: string) {

@@ -1,5 +1,5 @@
 import type { Lang } from './lang';
-import { ASCENSION_BANDS, inPool, mixKind, POOL_RARITIES, type PoolRarity } from './mod';
+import { ASCENSION_BANDS, inPool, mixKind, partnerMod, POOL_RARITIES, type PoolRarity } from './mod';
 import {
   compareVersions,
   type Counts,
@@ -12,7 +12,7 @@ import {
   table,
   type Table,
 } from './stats';
-import type { AnyTableFile, Meta, Summary, Translation } from './types';
+import type { AnyTableFile, CardInfo, Meta, Summary, Translation } from './types';
 
 export interface Group {
   ascension: number;
@@ -100,6 +100,7 @@ export class Runs {
   readonly groups: Group[];
   readonly tables: Partial<Record<Extra, Table>> & Record<(typeof SUMMARY_TABLES)[number], Table>;
   readonly recentStart: string;
+  private readonly cardScopes = new Map<string, Filters>();
   private readonly recentStarts = new Map<string, string>();
 
   constructor(
@@ -186,11 +187,29 @@ export class Runs {
     return start;
   }
 
+  cardFilters({ tags }: Pick<CardInfo, 'tags'>): Filters {
+    const expansions = tags.some(partnerMod) ? 'with' : DEFAULT_FILTERS.expansions;
+    const players = tags.includes('Multiplayer') ? 'coop' : DEFAULT_FILTERS.players;
+    if (expansions === DEFAULT_FILTERS.expansions && players === DEFAULT_FILTERS.players) return DEFAULT_FILTERS;
+    const key = `${expansions} ${players}`;
+    let filters = this.cardScopes.get(key);
+    if (!filters) {
+      const scope: Filters = { ...DEFAULT_FILTERS, expansions, players, version: 'all' };
+      filters = { ...scope, version: `>=${this.startOf(this.select(scope))}` };
+      this.cardScopes.set(key, filters);
+    }
+    return filters;
+  }
+
   private findRecentStart(patch: string, mode: string) {
     const solo = this.groups.map((group) =>
       !group.coop && (group.mode ?? 'standard') === mode && (patch === 'all' || patchOf(group.build) === patch) ? 1 : 0,
     );
-    const byVersion = sumBy(this.tables.totals, solo, (row) => this.groups[row.group].version);
+    return this.startOf(solo);
+  }
+
+  private startOf(on: Selection) {
+    const byVersion = sumBy(this.tables.totals, on, (row) => this.groups[row.group].version);
     const newestFirst = [...this.meta.versions].reverse();
     let runs = 0;
     for (const version of newestFirst) {
