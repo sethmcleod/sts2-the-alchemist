@@ -5,6 +5,8 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [0.16.13] - 2027-01-01
+
 ### Fixed
 
 - Fixed resolution for Venom Shock card preview art
