@@ -1,7 +1,7 @@
 import type { Lang } from './lang';
 import { plain } from './markup';
 import { CARD_GROUPS, cardGroup, compendiumOrder, LAST_IN_GROUP, RARITY_NAME } from './mod';
-import { cardRows, DEFAULT_FILTERS, type Runs } from './runs';
+import { cardRows, DEFAULT_FILTERS, type Filters, type Runs } from './runs';
 import type { CardInfo, Rarity } from './types';
 
 export interface LibraryCard {
@@ -21,11 +21,16 @@ export const cardKind = (l: Lang, info: CardInfo) =>
   info.type === 'Status' ? typeName(l, info.type) : l.t(`${RARITY_NAME[info.rarity]} ${info.type}`);
 
 export function libraryCards(l: Lang, runs: Runs, english: Runs = runs) {
-  const on = runs.select(DEFAULT_FILTERS);
-  const rowsById = cardRows(runs, on, DEFAULT_FILTERS.min);
+  const rowsByFilters = new Map<Filters, ReturnType<typeof cardRows>>();
+  const rowFor = (id: string, info: CardInfo) => {
+    const filters = runs.cardFilters(info);
+    let rows = rowsByFilters.get(filters);
+    if (!rows) rowsByFilters.set(filters, (rows = cardRows(runs, runs.select(filters), filters.min)));
+    return rows.get(id);
+  };
   const groupOrder = CARD_GROUPS.map((group) => group.id);
   const cards: LibraryCard[] = Object.entries(runs.summary.card_info).map(([id, info]) => {
-    const row = rowsById.get(id);
+    const row = rowFor(id, info);
     const counted = row && row.held >= DEFAULT_FILTERS.min ? row : undefined;
     return {
       group: cardGroup(info),

@@ -113,6 +113,21 @@ describe('Runs', () => {
     ).toBe(1550);
   });
 
+  it('reads a card from the runs it can appear in', () => {
+    const grouped = summary();
+    const groups = grouped.groups as TableFile;
+    groups.key.push('expansion');
+    groups.rows.forEach((row, i) => row.push(i < 2 ? 1 : 0));
+    const split = new Runs(grouped);
+    const runsFor = (...tags: string[]) => {
+      const filters = split.cardFilters({ tags });
+      return [filters.version, split.totals(split.select(filters)).runs];
+    };
+    expect(split.cardFilters({ tags: [] })).toBe(DEFAULT_FILTERS);
+    expect(runsFor('Hero')).toEqual(['>=v0.1.0', 700]);
+    expect(runsFor('Multiplayer')).toEqual(['>=v0.3.0', 900]);
+  });
+
   it('keeps game modes apart and starts on the default game patch', () => {
     const grouped = summary();
     const groups = grouped.groups as TableFile;

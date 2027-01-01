@@ -16,7 +16,7 @@ PLURAL_RE = re.compile(r"\{[A-Za-z_][A-Za-z0-9_]*:plural(?:\([a-z]+\))?:((?:[^{}
 TAGGED_RE = re.compile(r"\[(gold|purple|blue|green|red)\](.*?)\[/\1\]")
 ANY_TAG_RE = re.compile(r"\[/?[a-z_]+\]")
 
-BASELIB_FILL_VERSION = "3.4.7"
+BASELIB_FILL_VERSION = "3.4.10"
 BASELIB_FILLS = {
     "static_hover_tips.json": {
         "BASELIB-SCRY.title": "Scry",
@@ -28,7 +28,7 @@ BASELIB_FILLS = {
             "[gold]Draw Pile[/gold]. You may discard {Scry:plural:it|any of them}."),
     },
 }
-BASELIB_SHIPS = {"static_hover_tips.json": {"deu", "eng", "ita", "jpn", "kor", "rus", "zhs"}}
+BASELIB_SHIPS = {"static_hover_tips.json": {"ara", "deu", "eng", "fra", "ita", "jpn", "kor", "rus", "zhs"}}
 
 
 def placeholders(text: str) -> list[str]:

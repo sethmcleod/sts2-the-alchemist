@@ -11,8 +11,8 @@ public class SnackAttack : AlchemistCard
 {
     public SnackAttack() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
-        WithDamage(10, 2);
-        WithCards(1, 1);
+        WithDamage(7, 3);
+        WithCards(2);
         WithTip(typeof(PoisonPower));
     }
 

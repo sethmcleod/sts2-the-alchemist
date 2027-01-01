@@ -6,7 +6,12 @@ import T from './T.astro';
 
 const { l } = Astro.locals;
 
-const [from, to] = runs().versionSpan(DEFAULT_FILTERS.version) ?? [];
+interface Props {
+  version?: string;
+}
+
+const { version = DEFAULT_FILTERS.version } = Astro.props;
+const [from, to] = runs().versionSpan(version) ?? [];
 ---
 
 {from && to && (

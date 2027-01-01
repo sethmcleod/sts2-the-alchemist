@@ -4,6 +4,7 @@ import { cardDetail } from '../lib/details';
 import { cardKind, type LibraryCard, themeName } from '../lib/library';
 import { cardHref, notesHref } from '../lib/links';
 import { slug } from '../lib/mod';
+import { DEFAULT_FILTERS } from '../lib/runs';
 import Breakdown from './Breakdown.astro';
 import CardFace from './CardFace.astro';
 import Changes from './Changes.astro';
@@ -26,6 +27,15 @@ const { card, next, previous } = Astro.props;
 const { info } = card;
 const runData = runs(Astro.locals.locale);
 const detail = cardDetail(l, runData, card.id);
+const { expansions, players, version } = detail.filters;
+const runsShown =
+  players === 'coop'
+    ? l.n(detail.runs, '{n} multiplayer run', '{n} multiplayer runs')
+    : l.n(detail.runs, '{n} solo run', '{n} solo runs');
+const runDetails = [
+  l.t(', at every ascension'),
+  expansions === 'with' ? l.t(', with expansion mods') : l.t(', without expansion mods'),
+].join('');
 const labels = [
   cardKind(l, info),
   ...info.themes.map((theme) => themeName(l, theme)),
@@ -61,7 +71,11 @@ const labels = [
             {runData.meta.mod.version}
           </a>
         </T>{' '}
-        {detail.stats.length > 0 ? (
+        {detail.stats.length > 0 && detail.filters !== DEFAULT_FILTERS ? (
+          <T text={l.t('Showing {runs} from {versions}{details}.', { details: runDetails, runs: runsShown })}>
+            <StatsSpan slot="versions" version={version} />
+          </T>
+        ) : detail.stats.length > 0 ? (
           <T
             text={l.n(
               detail.runs,

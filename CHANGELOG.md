@@ -5,6 +5,32 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [0.16.12] - 2027-01-01
+
+### Added
+
+- Added final art for Overbrew and Pour Over
+
+### Changed
+
+- Buffed Double Dip card (Hero Expansion): Poison increased from 4(5) -> 4(6)
+- Buffed Osmosis card: now draws 1 additional card at the start of your turn if you have 10 or more Antitoxin
+- Buffed Pick and Choose card: no longer discards a card
+- Buffed Spores card: Poison applied to ALL enemies increased from 3(4) -> 3(5)
+- Changed Snack Attack card: damage decreased from 10(12) -> 7(10), and cards drawn against a Poisoned enemy increased from 1(2) -> 2
+- Changed the BaseLib requirement: 3.4.8 -> 3.4.10
+- Changed Water Down card: Strength loss decreased from 3(5) -> 3, and Poison increased from 3(5) -> 3(6)
+- Moved Steep card from the main card pool to the Reshuffled Spire set, and decreased its cost from 2 -> 1
+- Moved Warning Colors card from the Reshuffled Spire set to the main card pool
+- Nerfed Mortar card: damage decreased from 7(10) -> 6(9)
+- Nerfed Quench card: Antitoxin decreased from 6(9) -> 5(7)
+- Reworked Brine card: "Gain 6(9) Block. Gain 4 Antitoxin. Apply 2 Weak to ALL enemies."
+- Reworked Restock card: "At the start of your next turn, add 2(3) random Mixes+ into your Hand."
+
+### Fixed
+
+- Fixed Water Down card permanently lowering Strength on some enemies when Unsettling Lamp doubled it
+
 ## [0.16.11] - 2026-12-16
 
 ### Added

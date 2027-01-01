@@ -1,8 +1,6 @@
 using Alchemist.AlchemistCode.Commands;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -16,17 +14,12 @@ public class RestockPower : AlchemistPower
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => Mixing.MixRefTips();
 
-    public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
-        IEnumerable<Creature> participants)
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (!participants.Contains(Owner) || Owner.Player is not { } player) return;
+        if (player != Owner.Player) return;
+        Flash();
         for (var i = 0; i < Amount; i++)
-        {
-            var mixes = PileType.Exhaust.GetPile(player).Cards.Where(Mixing.IsMix).ToList();
-            if (mixes.Count == 0) return;
-            if (i == 0) Flash();
-            CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(
-                player.RunState.Rng.CombatCardSelection.NextItem(mixes)!, PileType.Draw, CardPilePosition.Random));
-        }
+            await Mixing.CreateRandom(choiceContext, player, upgraded: true, source: this);
+        await PowerCmd.Remove(this);
     }
 }

@@ -6,6 +6,7 @@ using Alchemist.AlchemistCode.Cards.Basic;
 using Alchemist.AlchemistCode.Cards.Common;
 using Alchemist.AlchemistCode.Cards.Hero;
 using Alchemist.AlchemistCode.Cards.Rare;
+using Alchemist.AlchemistCode.Cards.ReshuffledSpire;
 using Alchemist.AlchemistCode.Cards.Token;
 using Alchemist.AlchemistCode.Cards.Uncommon;
 using HarmonyLib;
