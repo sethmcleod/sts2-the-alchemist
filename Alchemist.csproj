@@ -45,10 +45,10 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.8" PrivateAssets="All"/>
-        <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="All"/>
+        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.10" PrivateAssets="All"/>
+        <PackageReference Include="Krafs.Publicizer" Version="2.3.2" PrivateAssets="All"/>
         <PackageReference Include="Mono.Cecil" Version="0.11.6" PrivateAssets="All" ExcludeAssets="All" GeneratePathProperty="true"/>
-        <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="0.1.9" />
+        <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="0.2.2" />
         <AdditionalFiles Include="Alchemist/localization/**/*.json"/>
         <PackageReference Update="GodotSharp" Version="4.7.0" />
     </ItemGroup>

@@ -5,7 +5,13 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+### Added
+
 - Added final art for Overbrew and Pour Over
+
+### Changed
+
+- Changed the BaseLib requirement: 3.4.8 -> 3.4.10
 
 ## [0.16.11] - 2026-12-16
 
