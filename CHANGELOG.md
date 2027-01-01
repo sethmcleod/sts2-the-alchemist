@@ -5,6 +5,8 @@ format. This project also follows [Semantic Versioning](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [0.16.12] - 2027-01-01
+
 ### Added
 
 - Added final art for Overbrew and Pour Over
